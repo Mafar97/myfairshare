@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F7A63">
+<title>My FairShare</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My FairShare">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Rache a conta sem briga. Sem login, tudo salvo no seu celular.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow mobile column; the bill is a paper receipt with a scalloped edge, actions live in a fixed bottom bar. */
+:root{
+  --bg:#EDF1EE;
+  --surface:#FFFFFF;
+  --ink:#15211D;
+  --muted:#5D6B66;
+  --line:#D3DCD7;
+  --accent:#0F7A63;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#D6EEE6;
+  --gold:#E8A317;
+  --danger:#B23A26;
+  --danger-soft:#F8E0DA;
+  --danger-ink:#FFFFFF;
+  --ok:#2E7D3B;
+  --font-display:"Bricolage Grotesque","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+  --font-body:"DM Sans","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1412; --surface:#17201D; --ink:#E6EEEA; --muted:#93A29C; --line:#2A3632;
+    --accent:#3CC29A; --accent-ink:#04261C; --accent-soft:#14382E; --gold:#F2B84B;
+    --danger:#F0806A; --danger-soft:#3A1F19; --danger-ink:#2A0D07; --ok:#4FB860; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1412; --surface:#17201D; --ink:#E6EEEA; --muted:#93A29C; --line:#2A3632;
+  --accent:#3CC29A; --accent-ink:#04261C; --accent-soft:#14382E; --gold:#F2B84B;
+  --danger:#F0806A; --danger-soft:#3A1F19; --danger-ink:#2A0D07; --ok:#4FB860; color-scheme:dark;
+}
+:root[data-skin="light"]{
+  --bg:#EDF1EE; --surface:#FFFFFF; --ink:#15211D; --muted:#5D6B66; --line:#D3DCD7;
+  --accent:#0F7A63; --accent-ink:#FFFFFF; --accent-soft:#D6EEE6; --gold:#E8A317;
+  --danger:#B23A26; --danger-soft:#F8E0DA; --danger-ink:#FFFFFF; --ok:#2E7D3B; color-scheme:light;
+}
+:root[data-skin="dark"]{
+  --bg:#0B0F0E; --surface:#161C1A; --ink:#E9EFEC; --muted:#97A49F; --line:#2A3330;
+  --accent:#3CC29A; --accent-ink:#04261C; --accent-soft:#143229; --gold:#F2B84B;
+  --danger:#F0806A; --danger-soft:#3A1F19; --danger-ink:#2A0D07; --ok:#4FB860; color-scheme:dark;
+}
+:root[data-skin="green"]{
+  --bg:#0A5A49; --surface:#0F6E5A; --ink:#FFFFFF; --muted:#CFE9E0; --line:#2B8670;
+  --accent:#F4C24D; --accent-ink:#1F1600; --accent-soft:#1D7D68; --gold:#F4C24D;
+  --danger:#FFC2B6; --danger-soft:#6A2A1F; --danger-ink:#3A0E06; --ok:#36A64B; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:16px;scroll-padding-bottom:calc(env(safe-area-inset-bottom) + 130px)}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#app{max-width:560px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 120px);display:flex;flex-direction:column;gap:18px}
+h1,h2{text-wrap:balance}
+.bar{display:flex;align-items:center;gap:10px;min-height:56px}
+.bar h1{font-family:var(--font-display);font-weight:800;font-size:26px;margin:0;flex:1;letter-spacing:-.01em}
+.grow{flex:1}
+.logo{width:34px;height:34px;flex:none}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.icon-btn svg,.btn svg{width:20px;height:20px}
+.btn{font:inherit;font-weight:700;font-size:16px;border:1px solid transparent;border-radius:14px;padding:14px 18px;background:var(--accent);color:var(--accent-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.danger{background:var(--danger);color:var(--danger-ink,#fff)}
+.btn.small{padding:10px 14px;font-size:15px;border-radius:12px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:8px}
+.lbl,label{font-size:13px;font-weight:700;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+textarea{min-height:84px;resize:vertical;font-size:14px}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .x{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:1}
+.chips.sm .chip{padding:6px 12px;font-size:13px;min-height:38px}
+.section{display:flex;flex-direction:column;gap:12px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section h2{font-family:var(--font-display);font-size:19px;margin:0;font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.panel.tight{padding:4px 14px 14px;gap:0}
+.num,.amt,.total{font-variant-numeric:tabular-nums}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink);white-space:nowrap}
+.pill.wait{background:color-mix(in srgb,var(--gold) 28%,transparent)}
+.pill.ex{background:var(--line);color:var(--muted)}
+
+/* hero (onboarding) */
+.hero{display:flex;flex-direction:column;gap:8px;padding:28px 0 6px}
+.hero .logo{width:52px;height:52px}
+.hero h1{font-family:var(--font-display);font-size:40px;font-weight:800;margin:0;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);font-size:17px}
+
+/* home list */
+.bills{display:flex;flex-direction:column;gap:10px}
+.bill-card{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.bill-card.done{border-left-color:var(--accent)}
+.bill-card .t{font-weight:700;overflow-wrap:anywhere}
+.bill-card .m{font-size:13px;color:var(--muted)}
+.bill-card .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.empty{color:var(--muted);text-align:center;padding:32px 8px;margin:0}
+
+/* receipt */
+.receipt{position:relative;background:var(--surface);border-radius:16px 16px 0 0;padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px;margin-bottom:10px}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 9px 10px,transparent 7.5px,var(--surface) 8px) 0 0/18px 10px repeat-x}
+.title-in{font-family:var(--font-display)!important;font-size:24px!important;font-weight:800;border:0!important;border-bottom:2px dashed transparent!important;border-radius:0!important;background:transparent!important;padding:2px 0!important;box-shadow:none!important}
+.title-in:focus{border-bottom-color:var(--accent)!important}
+.meta{margin:-8px 0 0;font-size:13px;color:var(--muted)}
+.dash{border-top:2px dashed var(--line)}
+.row-line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.row-line > *{min-width:0;overflow-wrap:break-word}
+.hint,.meta,.preview,.status,.bill-card .m{overflow-wrap:anywhere}
+.row-line.muted{color:var(--muted);font-size:14px}
+.total-row span:first-child{font-weight:700}
+.total{font-family:var(--font-display);font-size:clamp(24px,9vw,38px);font-weight:800;letter-spacing:-.02em;text-align:right;overflow-wrap:anywhere;min-width:0}
+.money{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);width:min(190px,55%)}
+.money span{color:var(--muted);font-weight:700;white-space:nowrap;flex:none}
+.money input{border:0!important;background:transparent!important;box-shadow:none!important;padding:11px 0!important;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.money:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pct{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.pct input{width:72px;padding:8px 10px;text-align:right}
+
+/* segmented */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:11px 6px;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* people */
+.person{display:grid;grid-template-columns:40px minmax(84px,1fr) minmax(0,auto);gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.paid-toggle{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;color:transparent;padding:0}
+.paid-toggle svg{width:16px;height:16px}
+.paid-toggle[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.pname{font-weight:500;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.pname small{color:var(--muted);font-weight:400;font-size:12px}
+.is-paid .pname > span:first-child{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.pright{display:flex;align-items:center;gap:6px;min-width:0;justify-content:flex-end}
+.pname{min-width:0}
+.amt{font-weight:700;text-align:right;overflow-wrap:anywhere;min-width:0}
+.amt-input{width:112px!important;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;padding:9px 10px!important}
+.amt-input.locked{border-color:var(--accent);background:var(--accent-soft);padding-left:38px!important}
+.amt-wrap{position:relative;flex:none}
+.amt-input{flex:none}
+.mini.unlock{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:transparent;color:var(--ink)}
+@media (max-width:360px){ .person.cm{grid-template-columns:40px minmax(0,1fr)} .person.cm .pright{grid-column:2/3;justify-content:flex-start} }
+.amt-input::placeholder{color:var(--muted);font-weight:500;opacity:.75}
+.mini{width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.mini.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.mini svg{width:15px;height:15px}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--gold);color:#221700}
+.add-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding-top:14px}
+.friend-row{padding-top:10px}
+.status{border-radius:12px;padding:10px 12px;font-size:14px;font-weight:500;margin:0}
+.status.ok{background:var(--accent-soft)}
+.status.bad{background:var(--danger-soft);color:var(--danger);font-weight:700}
+.status.warn{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.paid-line{font-size:13px;color:var(--muted)}
+
+/* items */
+.item{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.item-top{display:grid;grid-template-columns:1fr 104px 40px;gap:8px;align-items:center}
+.item-top .num{text-align:right;font-weight:700}
+
+/* footer bar */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(env(safe-area-inset-bottom) + 12px)}
+.foot-in{max-width:528px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.foot-in .sum{flex:1;display:flex;flex-direction:column;min-width:0}
+.foot-in .sum strong{font-family:var(--font-display);font-size:clamp(16px,5.4vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:50;background:rgba(5,12,10,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);max-height:92%;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.sheet > *{flex-shrink:0}
+.sheet h2{font-family:var(--font-display);font-size:21px;margin:0}
+.preview{white-space:pre-wrap;font:inherit;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;max-height:180px;overflow:auto}
+.share-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-opt{font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;text-align:left}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.img-out{display:flex;flex-direction:column;gap:10px}
+.img-out img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%) translateY(12px);background:#15211D;color:#FFFFFF;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.err{color:var(--danger);font-weight:700;font-size:14px;margin:0}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+@media (hover:hover){
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost:hover,.icon-btn:hover,.chip:hover,.share-opt:hover,.bill-card:hover,.mini:hover{border-color:var(--accent)}
+  .chip[aria-pressed="true"]:hover{border-color:var(--ink)}
+  .seg button:not([aria-pressed="true"]):hover{background:var(--accent-soft);color:var(--ink)}
+  .paid-toggle:hover{border-color:var(--ok)}
+  .paid-toggle[aria-pressed="true"]:hover{filter:brightness(1.12)}
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.round{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px}
+.round summary{overflow-wrap:anywhere;cursor:pointer;padding:12px 0;font-size:14px;color:var(--muted);font-weight:700;list-style-position:inside}
+.round[open]{padding-bottom:14px}
+.toast button{font:inherit;font-weight:700;color:#F4C24D;background:none;border:0;margin-left:8px;cursor:pointer;padding:10px 6px;min-height:40px}
+.toast{display:flex;align-items:center;justify-content:center;gap:4px}
+.toast.on{pointer-events:none}
+.toast.on button{pointer-events:auto}
+input[aria-invalid="true"]{border-color:var(--danger)}
+.appdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.foot-in .btn.ghost{flex:none}
+.code-box{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all}
+.f-warn{font-size:12px;font-weight:700;color:var(--danger)}
+#splash{position:fixed;inset:0;z-index:100;background:#0A5A49;display:grid;place-items:center;transition:opacity .35s ease, visibility .35s;cursor:pointer}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+.sp-logo{width:112px;height:140px;overflow:visible;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
+.sp-print{transform:translateY(-100%);animation:sp-print .65s cubic-bezier(.3,.7,.3,1) .1s forwards}
+@keyframes sp-print{to{transform:translateY(0)}}
+.sp-coin{position:absolute;top:-40px;left:50%;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE7A0,#F4C24D 55%,#C98F12);box-shadow:inset 0 0 0 4px #E2A92A,inset 0 0 0 9px #FFE7A0,inset 0 0 0 11px #E2A92A,0 6px 14px rgba(0,0,0,.25);display:grid;place-items:center;color:#7A5200;font:800 22px/1 var(--font-display);opacity:0;animation:sp-coin .55s cubic-bezier(.5,0,.6,1.6) .7s forwards}
+@keyframes sp-coin{0%{opacity:0;transform:translateY(-60px) rotateY(0)}70%{opacity:1;transform:translateY(22px) rotateY(540deg)}100%{opacity:1;transform:translateY(14px) rotateY(720deg)}}
+.sp-spark{position:absolute;width:10px;height:10px;top:20px;left:50%;background:#F4C24D;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:sp-spark .6s ease-out 1.2s forwards}
+.sp-spark.s1{--dx:-62px;--dy:-10px}.sp-spark.s2{--dx:60px;--dy:-24px;animation-delay:1.28s}.sp-spark.s3{--dx:44px;--dy:40px;animation-delay:1.36s}
+@keyframes sp-spark{0%{opacity:0;transform:translate(0,0) scale(.3)}40%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(90deg)}}
+.sp-word{font:800 34px/1 var(--font-display);color:#FFFFFF;letter-spacing:-.02em;opacity:0;transform:translateY(10px);animation:sp-word .45s ease-out .95s forwards}
+@keyframes sp-word{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .sp-print,.sp-coin,.sp-spark,.sp-word{animation-duration:.01s!important;animation-delay:0s!important}
+  .sp-spark{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <svg class="sp-logo" viewBox="0 0 120 150">
+      <defs><clipPath id="sp-clip"><rect class="sp-print" x="0" y="0" width="120" height="150"/></clipPath></defs>
+      <g clip-path="url(#sp-clip)">
+        <path d="M14 8h92v124l-15.3-10-15.3 10-15.4-10-15.3 10-15.4-10L14 132z" fill="#FFFFFF"/>
+        <text x="60" y="92" text-anchor="middle" font-family="Bricolage Grotesque, Hiragino Sans, sans-serif" font-weight="800" font-size="46" letter-spacing="-1.5" fill="#0A5A49">MF</text>
+      </g>
+    </svg>
+    <div class="sp-coin"></div>
+    <div class="sp-spark s1"></div><div class="sp-spark s2"></div><div class="sp-spark s3"></div>
+    <div class="sp-word">My FairShare</div>
+  </div>
+</div>
+<div id="app"></div>
+<div id="sheet" class="sheet-wrap" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+
+/* ---------- storage (only on this device) ---------- */
+var KEY = 'fairshare_v1';
+var storageOk = true;
+function load(){ try{ var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ storageOk = false; return null; } }
+var S = load() || {settings:null, friends:[], bills:[], cards:{}};
+if(!Array.isArray(S.friends)) S.friends = [];
+if(!Array.isArray(S.bills)) S.bills = [];
+if(!S.cards || typeof S.cards !== 'object') S.cards = {};
+var persistAsked = false;
+function askPersist(){
+  if(persistAsked) return; persistAsked = true;
+  try{ if(navigator.storage && navigator.storage.persist){ navigator.storage.persisted().then(function(p){ if(!p) return navigator.storage.persist(); }).catch(function(){}); } }catch(e){}
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ storageOk = false; } if(S.settings) askPersist(); }
+
+/* ---------- currencies ---------- */
+var CURS = ['BRL','USD','JPY','EUR','PHP'];
+var CUR = {
+  BRL:{d:2, fees:[0,10], sample:30000},
+  USD:{d:2, fees:[0,15,18,20], sample:12000},
+  JPY:{d:0, fees:[0,10], sample:12000},
+  EUR:{d:2, fees:[0,5,10], sample:10000},
+  PHP:{d:2, fees:[0,10], sample:450000}
+};
+var LANGS = {pt:'Português', en:'English', ja:'日本語', es:'Español', tl:'Tagalog'};
+var LOCALE = {pt:'pt-BR', en:'en-US', ja:'ja-JP', es:'es-ES', tl:'fil-PH'};
+
+/* ---------- translations ---------- */
+var I18N = {
+pt:{pasteFromClip:'Colar da área de transferência',pasteManual:'Não deu para ler. Toque e segure na caixa abaixo e escolha Colar.',splashSound:'Som da abertura',on:'Ligado',off:'Desligado',pasteSteps:'1. Copie a mensagem que recebeu. 2. Volte aqui e cole. A conta abre sozinha.',importShort:'Importar',theme:'Cor de fundo',themeAuto:'Automático',themeGreen:'Verde',themeDark:'Preto',themeLight:'Branco',sendApp:'Enviar para quem tem o My FairShare',sendAppHint:'Vai uma mensagem com um código. A pessoa copia a mensagem e cola em “Colar código” no My FairShare dela. Sem conta e sem servidor.',codeMsg:'Abra o My FairShare, toque em “Colar código” e cole esta mensagem:',pasteCode:'Colar código',pasteCodeHint:'Cole a mensagem que recebeu de alguém com o My FairShare (uma conta ou um cartão de contato).',codePh:'Cole a mensagem ou o código aqui',myCard:'Meu cartão My FairShare',myCardHint:'Mande pra quem também usa o app: você entra nos amigos salvos da pessoa, com sua forma de pagamento.',shareCard:'Compartilhar meu cartão',cardIntro:'{name} está no My FairShare',cardAdded:'{name} adicionado aos amigos',hasApp:'tem o app',billUpdated:'Conta atualizada',syncHint:'Sem servidor, a atualização é manual: quem mudar algo manda o código de novo.',discardDraft:'Sair sem criar a conta?',discard:'Sair',codeError:'Não encontrei um código do My FairShare nessa mensagem.',removed:'Removido da conta: {name}',undo:'Desfazer',itemsDiff:'Os itens somam {a}, mas a conta é {b}',enterAmount:'Digite o valor da conta lá em cima para dividir.',whoHad:'Quem consumiu?',tagline:'Rache a conta sem briga',welcome:'Bem-vindo ao My FairShare',welcomeSub:'Sem login. Tudo fica salvo só neste celular.',language:'Idioma',yourName:'Seu nome',yourNameHint:'Aparece como criador das contas',defaultCurrency:'Moeda padrão',start:'Começar',newBill:'Nova conta',noBills:'Nenhuma conta ainda. Toque em Nova conta para começar.',example:'Exemplo',exampleTitle:'Jantar de sexta',billTitle:'Nome da conta',billTitlePh:'Ex.: Jantar de sexta',createdBy:'Criado por',currency:'Moeda',currencyHint:'Só para esta conta. Sua moeda padrão não muda.',subtotal:'Valor da conta',people:'Pessoas',addPersonPh:'Nome',add:'Adicionar',savedFriends:'Amigos salvos',create:'Criar conta',needPeople:'Adicione pelo menos 2 pessoas',needName:'Digite seu nome',service:'Serviço / gorjeta',none:'Sem',feeOther:'Outra',total:'Total',modeEqual:'Igual',modeCustom:'Personalizado',modeItems:'Por item',descEqual:'Todos pagam o mesmo.',descCustom:'Digite quanto alguém paga; o resto se divide igual entre quem falta.',descItems:'Cada um paga o que consumiu. Itens compartilhados se dividem entre quem foi marcado.',extraGoes:'Arredondamento fica com',extraTag:'arred.',over:'Os valores passam do total em {x}',missing:'Faltam {x} para fechar o total',balanced:'Os valores fecham com o total',remainingSplit:'Restante {x} dividido entre {n}',auto:'Voltar ao automático',autoLbl:'auto',items:'Itens',addItem:'Adicionar item',itemPh:'Item',pricePh:'Preço',everyone:'Todos',itemsSubtotal:'Subtotal dos itens',unassigned:'{n} item(ns) sem ninguém marcado: dividido entre todos',paidCount:'{a} de {b} pagaram',toReceive:'falta receber {x}',allPaid:'todo mundo pagou',share:'Compartilhar',shareTitle:'Compartilhar resultado',copyText:'Copiar texto',copied:'Copiado!',imageBtn:'Gerar imagem (Instagram, Stories)',saveImage:'Salvar imagem',longPress:'Ou toque e segure na imagem para salvar.',moreApps:'Mais apps…',exportBill:'Exportar esta conta (arquivo)',deleteBill:'Apagar conta',confirmDeleteBill:'Apagar esta conta? Não dá para desfazer.',cancel:'Cancelar',del:'Apagar',settings:'Ajustes',payInfo:'Chave Pix ou outro pagamento (opcional)',payInfoHint:'Se preencher, vai junto na mensagem compartilhada.',payInfoPh:'Pix: seu@email.com',yourData:'Seus dados',dataHint:'Tudo fica salvo só neste celular. Nada vai para servidor.',backup:'Fazer backup (arquivo)',importTitle:'Importar conta ou backup',importHint:'Recebeu uma conta exportada por alguém? Importe o arquivo aqui.',chooseFile:'Escolher arquivo',pastePh:'Ou cole aqui o conteúdo do arquivo',importBtn:'Importar texto colado',imported:'{n} conta(s) importada(s)',importError:'Arquivo inválido. Use um arquivo exportado pelo My FairShare.',deleteAll:'Apagar tudo',confirmDeleteAll:'Apagar todas as contas, amigos e ajustes deste celular? Não dá para desfazer.',back:'Voltar',peopleN:'{n} pessoas',inclFee:'inclui {p}% de serviço',payTo:'Pagar para {name}',fileSaved:'Arquivo salvo',fileCopied:'Não deu para salvar aqui; o conteúdo foi copiado',notAvail:'Não disponível aqui',creator:'criador',storageOff:'O armazenamento está bloqueado neste navegador; os dados somem ao fechar.',remove:'Remover',friendsTitle:'Amigos salvos',noFriends:'Os nomes que você usar ficam salvos aqui.',madeWith:'Feito com My FairShare',paidLbl:'Pago',options:'Opções',
+feeHint_BRL:'No Brasil o comum é 10% de serviço.',feeHint_USD:'Nos EUA a gorjeta costuma ser 15–20%.',feeHint_EUR:'Na Europa a gorjeta é opcional, uns 5–10%.',feeHint_JPY:'No Japão não se dá gorjeta; alguns lugares cobram 10% de serviço.',feeHint_PHP:'Nas Filipinas é comum 10% de taxa de serviço.'},
+en:{pasteFromClip:'Paste from clipboard',pasteManual:'Couldn’t read it. Press and hold the box below and choose Paste.',splashSound:'Opening sound',on:'On',off:'Off',pasteSteps:'1. Copy the message you got. 2. Come back here and paste. It opens on its own.',importShort:'Import',theme:'Background color',themeAuto:'Automatic',themeGreen:'Green',themeDark:'Black',themeLight:'White',sendApp:'Send to someone with My FairShare',sendAppHint:'This sends a message with a code. They copy the message and paste it in “Paste code” in their My FairShare. No account, no server.',codeMsg:'Open My FairShare, tap “Paste code” and paste this message:',pasteCode:'Paste code',pasteCodeHint:'Paste the message you got from someone using My FairShare (a bill or a contact card).',codePh:'Paste the message or code here',myCard:'My FairShare card',myCardHint:'Send it to friends who use the app: you’ll be added to their saved friends, with your payment info.',shareCard:'Share my card',cardIntro:'{name} is on My FairShare',cardAdded:'{name} added to friends',hasApp:'has the app',billUpdated:'Bill updated',syncHint:'There’s no server, so updates are manual: whoever changes something sends the code again.',discardDraft:'Leave without creating the bill?',discard:'Leave',codeError:'Couldn’t find a My FairShare code in that message.',removed:'{name} removed',undo:'Undo',itemsDiff:'Items add up to {a}, but the bill is {b}',enterAmount:'Enter the bill amount above to split it.',whoHad:'Who had it?',tagline:'Split the bill, keep the friends',welcome:'Welcome to My FairShare',welcomeSub:'No sign-up. Everything stays on this phone.',language:'Language',yourName:'Your name',yourNameHint:'Shown as the creator of your bills',defaultCurrency:'Default currency',start:'Get started',newBill:'New bill',noBills:'No bills yet. Tap New bill to start.',example:'Example',exampleTitle:'Friday dinner',billTitle:'Bill name',billTitlePh:'e.g. Friday dinner',createdBy:'Created by',currency:'Currency',currencyHint:'For this bill only. Your default currency stays the same.',subtotal:'Bill amount',people:'People',addPersonPh:'Name',add:'Add',savedFriends:'Saved friends',create:'Create bill',needPeople:'Add at least 2 people',needName:'Enter your name',service:'Service / tip',none:'None',feeOther:'Other',total:'Total',modeEqual:'Equal',modeCustom:'Custom',modeItems:'By item',descEqual:'Everyone pays the same.',descCustom:'Type what someone pays; the rest is split equally among the others.',descItems:'Each person pays for what they had. Shared items are split among whoever is checked.',extraGoes:'Rounding remainder goes to',extraTag:'rounding',over:'{x} over the total',missing:'{x} left to cover the total',balanced:'Matches the total exactly',remainingSplit:'{x} left, split among {n}',auto:'Back to automatic',autoLbl:'auto',items:'Items',addItem:'Add item',itemPh:'Item',pricePh:'Price',everyone:'Everyone',itemsSubtotal:'Items subtotal',unassigned:'{n} item(s) with nobody checked: split among everyone',paidCount:'{a} of {b} paid',toReceive:'{x} still to collect',allPaid:'everyone paid',share:'Share',shareTitle:'Share the result',copyText:'Copy text',copied:'Copied!',imageBtn:'Make image (Instagram, Stories)',saveImage:'Save image',longPress:'Or press and hold the image to save it.',moreApps:'More apps…',exportBill:'Export this bill (file)',deleteBill:'Delete bill',confirmDeleteBill:'Delete this bill? This can’t be undone.',cancel:'Cancel',del:'Delete',settings:'Settings',payInfo:'How to pay you (optional)',payInfoHint:'If filled in, it’s added to the shared message.',payInfoPh:'Venmo: @your-name',yourData:'Your data',dataHint:'Everything is saved on this phone only. Nothing goes to a server.',backup:'Back up (file)',importTitle:'Import a bill or backup',importHint:'Got a bill someone exported? Import the file here.',chooseFile:'Choose file',pastePh:'Or paste the file contents here',importBtn:'Import pasted text',imported:'{n} bill(s) imported',importError:'Invalid file. Use a file exported from My FairShare.',deleteAll:'Delete everything',confirmDeleteAll:'Delete all bills, friends and settings on this phone? This can’t be undone.',back:'Back',peopleN:'{n} people',inclFee:'includes {p}% service',payTo:'Pay {name}',fileSaved:'File saved',fileCopied:'Couldn’t save here, so the contents were copied',notAvail:'Not available here',creator:'creator',storageOff:'Storage is blocked in this browser; data will be lost when you close it.',remove:'Remove',friendsTitle:'Saved friends',noFriends:'Names you use are saved here.',madeWith:'Made with My FairShare',paidLbl:'Paid',options:'Options',
+feeHint_BRL:'In Brazil, a 10% service charge is standard.',feeHint_USD:'In the US, tips are usually 15–20%.',feeHint_EUR:'In Europe, tipping is optional, about 5–10%.',feeHint_JPY:'No tipping in Japan; some places add a 10% service charge.',feeHint_PHP:'In the Philippines, a 10% service charge is common.'},
+ja:{pasteFromClip:'クリップボードから貼り付け',pasteManual:'読み取れませんでした。下の欄を長押しして「ペースト」を選んでください。',splashSound:'起動音',on:'オン',off:'オフ',pasteSteps:'1. 届いたメッセージをコピー。2. ここに戻って貼り付けると自動で開きます。',importShort:'読み込む',theme:'背景色',themeAuto:'自動',themeGreen:'グリーン',themeDark:'ブラック',themeLight:'ホワイト',sendApp:'My FairShareを使っている人に送る',sendAppHint:'コード付きのメッセージを送ります。相手はメッセージをコピーして、My FairShareの「コードを貼り付け」に貼るだけ。アカウントもサーバーも不要です。',codeMsg:'My FairShareを開いて「コードを貼り付け」をタップし、このメッセージを貼り付けてください：',pasteCode:'コードを貼り付け',pasteCodeHint:'My FairShareユーザーから届いたメッセージ（割り勘または連絡先カード）を貼り付けてください。',codePh:'メッセージまたはコードをここに貼り付け',myCard:'マイMy FairShareカード',myCardHint:'アプリを使っている友達に送ると、あなたが支払い先付きで相手の友達リストに追加されます。',shareCard:'カードを共有',cardIntro:'{name}はMy FairShareを使っています',cardAdded:'{name}を友達に追加しました',hasApp:'アプリあり',billUpdated:'割り勘を更新しました',syncHint:'サーバーがないため更新は手動です。変更した人がもう一度コードを送ってください。',discardDraft:'割り勘を作成せずに戻りますか？',discard:'戻る',codeError:'このメッセージにMy FairShareのコードが見つかりません。',removed:'{name}を削除しました',undo:'元に戻す',itemsDiff:'品目の合計は{a}ですが、金額は{b}です',enterAmount:'上で金額を入力すると割り勘できます。',whoHad:'誰が頼んだ？',tagline:'割り勘をもっとフェアに',welcome:'My FairShareへようこそ',welcomeSub:'ログイン不要。データはこの端末にだけ保存されます。',language:'言語',yourName:'あなたの名前',yourNameHint:'割り勘の作成者として表示されます',defaultCurrency:'デフォルト通貨',start:'はじめる',newBill:'新しい割り勘',noBills:'まだ割り勘がありません。「新しい割り勘」から始めましょう。',example:'例',exampleTitle:'金曜の飲み会',billTitle:'タイトル',billTitlePh:'例：金曜の飲み会',createdBy:'作成者',currency:'通貨',currencyHint:'この割り勘だけに適用。デフォルト通貨は変わりません。',subtotal:'金額',people:'メンバー',addPersonPh:'名前',add:'追加',savedFriends:'保存済みの友達',create:'作成',needPeople:'2人以上追加してください',needName:'名前を入力してください',service:'サービス料・チップ',none:'なし',feeOther:'その他',total:'合計',modeEqual:'均等',modeCustom:'金額指定',modeItems:'品目別',descEqual:'全員同じ金額を払います。',descCustom:'誰かの金額を入力すると、残りを未入力の人で均等に分けます。',descItems:'自分が頼んだ分を払います。シェアした品は選んだ人で分けます。',extraGoes:'端数を払う人',extraTag:'端数',over:'合計を{x}超えています',missing:'合計まであと{x}',balanced:'合計とぴったり一致',remainingSplit:'残り{x}を{n}人で均等に',auto:'自動に戻す',autoLbl:'自動',items:'品目',addItem:'品目を追加',itemPh:'品名',pricePh:'価格',everyone:'全員',itemsSubtotal:'品目の小計',unassigned:'担当者のいない品目が{n}件：全員で分けます',paidCount:'{b}人中{a}人が支払い済み',toReceive:'未回収 {x}',allPaid:'全員支払い済み',share:'共有',shareTitle:'結果を共有',copyText:'テキストをコピー',copied:'コピーしました',imageBtn:'画像を作成（Instagram・ストーリー）',saveImage:'画像を保存',longPress:'画像を長押しして保存することもできます。',moreApps:'その他のアプリ…',exportBill:'この割り勘を書き出す（ファイル）',deleteBill:'この割り勘を削除',confirmDeleteBill:'この割り勘を削除しますか？元に戻せません。',cancel:'キャンセル',del:'削除',settings:'設定',payInfo:'支払い先（任意）',payInfoHint:'入力すると共有メッセージに添付されます。',payInfoPh:'PayPay: your-id',yourData:'データ',dataHint:'すべてこの端末にだけ保存されます。サーバーには送信しません。',backup:'バックアップを作成（ファイル）',importTitle:'割り勘・バックアップを読み込む',importHint:'誰かが書き出した割り勘ファイルをここで読み込めます。',chooseFile:'ファイルを選択',pastePh:'またはファイルの中身をここに貼り付け',importBtn:'貼り付けた内容を読み込む',imported:'{n}件を読み込みました',importError:'無効なファイルです。My FairShareで書き出したファイルを使ってください。',deleteAll:'すべて削除',confirmDeleteAll:'この端末の割り勘・友達・設定をすべて削除しますか？元に戻せません。',back:'戻る',peopleN:'{n}人',inclFee:'サービス料{p}%込み',payTo:'{name}への支払い先',fileSaved:'保存しました',fileCopied:'ここでは保存できないため、内容をコピーしました',notAvail:'ここでは使えません',creator:'作成者',storageOff:'このブラウザでは保存がブロックされています。閉じるとデータが消えます。',remove:'削除',friendsTitle:'保存済みの友達',noFriends:'使った名前がここに保存されます。',madeWith:'My FairShareで作成',paidLbl:'支払い済み',options:'オプション',
+feeHint_BRL:'ブラジルでは10%のサービス料が一般的です。',feeHint_USD:'アメリカではチップ15〜20%が一般的です。',feeHint_EUR:'ヨーロッパではチップは任意で、5〜10%程度です。',feeHint_JPY:'日本ではチップ不要。一部の店でサービス料10%がかかります。',feeHint_PHP:'フィリピンでは10%のサービス料が多いです。'},
+es:{pasteFromClip:'Pegar del portapapeles',pasteManual:'No se pudo leer. Mantén pulsado el cuadro de abajo y elige Pegar.',splashSound:'Sonido de apertura',on:'Activado',off:'Desactivado',pasteSteps:'1. Copia el mensaje que recibiste. 2. Vuelve aquí y pégalo. Se abre solo.',importShort:'Importar',theme:'Color de fondo',themeAuto:'Automático',themeGreen:'Verde',themeDark:'Negro',themeLight:'Blanco',sendApp:'Enviar a alguien con My FairShare',sendAppHint:'Se envía un mensaje con un código. La otra persona copia el mensaje y lo pega en “Pegar código” en su My FairShare. Sin cuenta ni servidor.',codeMsg:'Abre My FairShare, toca “Pegar código” y pega este mensaje:',pasteCode:'Pegar código',pasteCodeHint:'Pega el mensaje que recibiste de alguien con My FairShare (una cuenta o una tarjeta de contacto).',codePh:'Pega aquí el mensaje o el código',myCard:'Mi tarjeta My FairShare',myCardHint:'Envíala a quien también use la app: entrarás en sus amigos guardados, con tus datos de pago.',shareCard:'Compartir mi tarjeta',cardIntro:'{name} está en My FairShare',cardAdded:'{name} añadido a amigos',hasApp:'tiene la app',billUpdated:'Cuenta actualizada',syncHint:'Sin servidor, la actualización es manual: quien cambie algo vuelve a enviar el código.',discardDraft:'¿Salir sin crear la cuenta?',discard:'Salir',codeError:'No encontré un código de My FairShare en ese mensaje.',removed:'Quitado de la cuenta: {name}',undo:'Deshacer',itemsDiff:'Los ítems suman {a}, pero la cuenta es {b}',enterAmount:'Escribe el importe arriba para dividir.',whoHad:'¿Quién lo consumió?',tagline:'Divide la cuenta sin discusiones',welcome:'Bienvenido a My FairShare',welcomeSub:'Sin registro. Todo se guarda solo en este teléfono.',language:'Idioma',yourName:'Tu nombre',yourNameHint:'Aparece como creador de las cuentas',defaultCurrency:'Moneda predeterminada',start:'Empezar',newBill:'Nueva cuenta',noBills:'Aún no hay cuentas. Toca Nueva cuenta para empezar.',example:'Ejemplo',exampleTitle:'Cena del viernes',billTitle:'Nombre de la cuenta',billTitlePh:'Ej.: Cena del viernes',createdBy:'Creado por',currency:'Moneda',currencyHint:'Solo para esta cuenta. Tu moneda predeterminada no cambia.',subtotal:'Importe',people:'Personas',addPersonPh:'Nombre',add:'Añadir',savedFriends:'Amigos guardados',create:'Crear cuenta',needPeople:'Añade al menos 2 personas',needName:'Escribe tu nombre',service:'Servicio / propina',none:'Sin',feeOther:'Otro',total:'Total',modeEqual:'Igual',modeCustom:'Personalizado',modeItems:'Por ítem',descEqual:'Todos pagan lo mismo.',descCustom:'Escribe lo que paga alguien; el resto se reparte igual entre los que faltan.',descItems:'Cada uno paga lo que consumió. Lo compartido se divide entre quienes están marcados.',extraGoes:'El redondeo lo paga',extraTag:'redondeo',over:'Supera el total en {x}',missing:'Faltan {x} para cerrar el total',balanced:'Cuadra exacto con el total',remainingSplit:'Quedan {x}, repartidos entre {n}',auto:'Volver a automático',autoLbl:'auto',items:'Ítems',addItem:'Añadir ítem',itemPh:'Ítem',pricePh:'Precio',everyone:'Todos',itemsSubtotal:'Subtotal de ítems',unassigned:'{n} ítem(s) sin nadie marcado: se divide entre todos',paidCount:'{a} de {b} pagaron',toReceive:'falta cobrar {x}',allPaid:'todos pagaron',share:'Compartir',shareTitle:'Compartir resultado',copyText:'Copiar texto',copied:'¡Copiado!',imageBtn:'Crear imagen (Instagram, Stories)',saveImage:'Guardar imagen',longPress:'O mantén pulsada la imagen para guardarla.',moreApps:'Más apps…',exportBill:'Exportar esta cuenta (archivo)',deleteBill:'Borrar cuenta',confirmDeleteBill:'¿Borrar esta cuenta? No se puede deshacer.',cancel:'Cancelar',del:'Borrar',settings:'Ajustes',payInfo:'Datos de pago (opcional)',payInfoHint:'Si lo rellenas, se envía con el mensaje compartido.',payInfoPh:'Bizum: 600 000 000',yourData:'Tus datos',dataHint:'Todo se guarda solo en este teléfono. Nada va a un servidor.',backup:'Hacer copia de seguridad (archivo)',importTitle:'Importar cuenta o copia',importHint:'¿Te enviaron una cuenta exportada? Impórtala aquí.',chooseFile:'Elegir archivo',pastePh:'O pega aquí el contenido del archivo',importBtn:'Importar texto pegado',imported:'{n} cuenta(s) importada(s)',importError:'Archivo no válido. Usa un archivo exportado por My FairShare.',deleteAll:'Borrar todo',confirmDeleteAll:'¿Borrar todas las cuentas, amigos y ajustes de este teléfono? No se puede deshacer.',back:'Atrás',peopleN:'{n} personas',inclFee:'incluye {p}% de servicio',payTo:'Pagar a {name}',fileSaved:'Archivo guardado',fileCopied:'No se pudo guardar aquí; se copió el contenido',notAvail:'No disponible aquí',creator:'creador',storageOff:'El almacenamiento está bloqueado en este navegador; los datos se pierden al cerrar.',remove:'Quitar',friendsTitle:'Amigos guardados',noFriends:'Los nombres que uses se guardan aquí.',madeWith:'Hecho con My FairShare',paidLbl:'Pagado',options:'Opciones',
+feeHint_BRL:'En Brasil lo habitual es 10% de servicio.',feeHint_USD:'En EE. UU. la propina suele ser 15–20%.',feeHint_EUR:'En Europa la propina es opcional, un 5–10%.',feeHint_JPY:'En Japón no se da propina; algunos locales cobran 10% de servicio.',feeHint_PHP:'En Filipinas suele haber 10% de servicio.'},
+tl:{pasteFromClip:'I-paste mula clipboard',pasteManual:'Hindi mabasa. Pindutin nang matagal ang kahon sa ibaba at piliin ang Paste.',splashSound:'Tunog sa pagbukas',on:'Naka-on',off:'Naka-off',pasteSteps:'1. Kopyahin ang mensaheng natanggap mo. 2. Bumalik dito at i-paste. Kusa itong magbubukas.',importShort:'I-import',theme:'Kulay ng background',themeAuto:'Awtomatiko',themeGreen:'Berde',themeDark:'Itim',themeLight:'Puti',sendApp:'Ipadala sa may My FairShare',sendAppHint:'Magpapadala ng mensaheng may code. Kokopyahin nila ito at ipe-paste sa “I-paste ang code” sa My FairShare nila. Walang account, walang server.',codeMsg:'Buksan ang My FairShare, pindutin ang “I-paste ang code” at i-paste ang mensaheng ito:',pasteCode:'I-paste ang code',pasteCodeHint:'I-paste ang mensaheng natanggap mo mula sa may My FairShare (bayarin o contact card).',codePh:'I-paste dito ang mensahe o code',myCard:'Aking My FairShare card',myCardHint:'Ipadala sa mga kaibigang may app: madadagdag ka sa kanilang mga kaibigan, kasama ang paraan ng pagbayad mo.',shareCard:'I-share ang card ko',cardIntro:'Nasa My FairShare si {name}',cardAdded:'Naidagdag si {name} sa mga kaibigan',hasApp:'may app',billUpdated:'Na-update ang bayarin',syncHint:'Walang server, kaya mano-mano ang update: ang nagbago ang magpapadala ulit ng code.',discardDraft:'Umalis nang hindi ginagawa ang bayarin?',discard:'Umalis',codeError:'Walang nakitang My FairShare code sa mensaheng iyan.',removed:'Inalis si {name}',undo:'I-undo',itemsDiff:'{a} ang kabuuan ng items, pero {b} ang bayarin',enterAmount:'Ilagay ang halaga sa itaas para hatiin.',whoHad:'Sino ang kumain nito?',tagline:'Hatiin ang bayarin nang patas',welcome:'Maligayang pagdating sa My FairShare',welcomeSub:'Walang login. Sa teleponong ito lang naka-save ang lahat.',language:'Wika',yourName:'Pangalan mo',yourNameHint:'Lalabas bilang gumawa ng bayarin',defaultCurrency:'Default na pera',start:'Magsimula',newBill:'Bagong bayarin',noBills:'Wala pang bayarin. Pindutin ang Bagong bayarin para magsimula.',example:'Halimbawa',exampleTitle:'Hapunan noong Biyernes',billTitle:'Pangalan ng bayarin',billTitlePh:'Hal.: Hapunan noong Biyernes',createdBy:'Ginawa ni',currency:'Pera',currencyHint:'Para sa bayaring ito lang. Hindi magbabago ang default mo.',subtotal:'Halaga',people:'Mga tao',addPersonPh:'Pangalan',add:'Idagdag',savedFriends:'Mga naka-save na kaibigan',create:'Gumawa',needPeople:'Magdagdag ng kahit 2 tao',needName:'Ilagay ang pangalan mo',service:'Service charge / tip',none:'Wala',feeOther:'Iba',total:'Kabuuan',modeEqual:'Pantay',modeCustom:'Custom',modeItems:'Bawat item',descEqual:'Pare-pareho ang babayaran ng lahat.',descCustom:'Ilagay ang babayaran ng isang tao; ang natitira ay hahatiin nang pantay sa iba.',descItems:'Babayaran ng bawat isa ang kinain niya. Ang pinagsaluhan ay hahatiin sa mga naka-check.',extraGoes:'Sasagot sa sobrang barya',extraTag:'barya',over:'Lampas sa kabuuan nang {x}',missing:'Kulang pa ng {x}',balanced:'Saktong-sakto sa kabuuan',remainingSplit:'Natitirang {x}, hinati sa {n}',auto:'Ibalik sa awtomatiko',autoLbl:'auto',items:'Mga item',addItem:'Magdagdag ng item',itemPh:'Item',pricePh:'Presyo',everyone:'Lahat',itemsSubtotal:'Subtotal ng mga item',unassigned:'{n} item na walang naka-check: hahatiin sa lahat',paidCount:'{a} sa {b} ang nakabayad',toReceive:'kulang pang makolekta: {x}',allPaid:'nakabayad na ang lahat',share:'I-share',shareTitle:'I-share ang resulta',copyText:'Kopyahin ang text',copied:'Nakopya!',imageBtn:'Gumawa ng larawan (Instagram, Stories)',saveImage:'I-save ang larawan',longPress:'O pindutin nang matagal ang larawan para i-save.',moreApps:'Iba pang app…',exportBill:'I-export ang bayaring ito (file)',deleteBill:'Burahin ang bayarin',confirmDeleteBill:'Burahin ang bayaring ito? Hindi na maibabalik.',cancel:'Kanselahin',del:'Burahin',settings:'Settings',payInfo:'Paano ka babayaran (opsyonal)',payInfoHint:'Kung may laman, isasama sa mensaheng ise-share.',payInfoPh:'GCash: 0917 000 0000',yourData:'Iyong data',dataHint:'Sa teleponong ito lang naka-save ang lahat. Walang ipinapadala sa server.',backup:'Gumawa ng backup (file)',importTitle:'Mag-import ng bayarin o backup',importHint:'May nag-send sa iyo ng bayarin? I-import ang file dito.',chooseFile:'Pumili ng file',pastePh:'O i-paste dito ang laman ng file',importBtn:'I-import ang na-paste',imported:'{n} bayarin ang na-import',importError:'Hindi valid ang file. Gumamit ng file na in-export ng My FairShare.',deleteAll:'Burahin lahat',confirmDeleteAll:'Burahin ang lahat ng bayarin, kaibigan at settings sa teleponong ito? Hindi na maibabalik.',back:'Bumalik',peopleN:'{n} tao',inclFee:'kasama ang {p}% service charge',payTo:'Magbayad kay {name}',fileSaved:'Na-save ang file',fileCopied:'Hindi ma-save dito; kinopya na lang ang laman',notAvail:'Hindi available dito',creator:'gumawa',storageOff:'Naka-block ang storage sa browser na ito; mawawala ang data pag isinara.',remove:'Alisin',friendsTitle:'Mga naka-save na kaibigan',noFriends:'Dito mase-save ang mga pangalang ginamit mo.',madeWith:'Ginawa gamit ang My FairShare',paidLbl:'Bayad na',options:'Mga opsyon',
+feeHint_BRL:'Sa Brazil, karaniwan ang 10% service charge.',feeHint_USD:'Sa US, karaniwang 15–20% ang tip.',feeHint_EUR:'Sa Europe, opsyonal ang tip, mga 5–10%.',feeHint_JPY:'Sa Japan, walang tip; may ilang lugar na may 10% service charge.',feeHint_PHP:'Sa Pilipinas, karaniwan ang 10% service charge.'}
+};
+
+function detectLang(){
+  var n = (navigator.language || 'pt').toLowerCase();
+  if(n.indexOf('ja')===0) return 'ja';
+  if(n.indexOf('es')===0) return 'es';
+  if(n.indexOf('en')===0) return 'en';
+  if(n.indexOf('fil')===0 || n.indexOf('tl')===0) return 'tl';
+  return 'pt';
+}
+var LANGCUR = {pt:'BRL', en:'USD', ja:'JPY', es:'EUR', tl:'PHP'};
+var ob = {lang: detectLang(), name:'', currency:'BRL', curTouched:false};
+ob.currency = LANGCUR[ob.lang];
+function curLang(){ return S.settings ? (S.settings.lang || 'pt') : ob.lang; }
+function t(k, v){
+  var L = I18N[curLang()] || I18N.pt;
+  var s = L[k]; if(s == null) s = I18N.en[k]; if(s == null) s = k;
+  if(v) for(var p in v) s = s.split('{'+p+'}').join(v[p]);
+  return s;
+}
+function loc(){ return LOCALE[curLang()] || 'pt-BR'; }
+function dec(c){ return (CUR[c] || {d:2}).d; }
+var nfCache = {};
+function nf(c, cur){
+  var k = loc()+'|'+c+'|'+cur;
+  if(!nfCache[k]){
+    var o = {minimumFractionDigits:dec(c), maximumFractionDigits:dec(c)};
+    if(cur){ o.style='currency'; o.currency=c; } else { o.useGrouping=false; }
+    nfCache[k] = new Intl.NumberFormat(loc(), o);
+  }
+  return nfCache[k];
+}
+function fmt(minor, c){ return nf(c, true).format((minor||0)/Math.pow(10, dec(c))); }
+function plain(minor, c){ return nf(c, false).format((minor||0)/Math.pow(10, dec(c))); }
+function curName(c){ try{ return new Intl.DisplayNames([loc()], {type:'currency'}).of(c); }catch(e){ return c; } }
+function curSymbol(c){
+  try{ var p = new Intl.NumberFormat(loc(), {style:'currency', currency:c}).formatToParts(0).filter(function(x){return x.type==='currency';})[0]; return p ? p.value : c; }catch(e){ return c; }
+}
+function parseAmt(str, c){
+  if(str == null) return null;
+  var s = String(str); try{ s = s.normalize('NFKC'); }catch(e){}
+  s = s.replace(/[\u3001\uFF64]/g, ',').replace(/[\u3002\uFF61]/g, '.').replace(/[^\d.,]/g, '');
+  if(!s) return null;
+  var d = dec(c), m = Math.pow(10, d), n;
+  if(d === 0){ n = parseInt(s.replace(/[.,]/g, ''), 10); return isNaN(n) ? null : Math.min(n, 1e10); }
+  var li = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
+  if(li === -1){ n = parseInt(s, 10); return isNaN(n) ? null : Math.min(n*m, 1e10); }
+  var sep = s.charAt(li), other = sep === '.' ? ',' : '.';
+  var after = s.slice(li+1), before = s.slice(0, li).replace(/[.,]/g, '');
+  var sepCount = s.split(sep).length - 1;
+  var isDecimal = s.indexOf(other) !== -1 ? true : (sepCount > 1 ? false : after.length !== 3);
+  if(!isDecimal){ n = parseInt(s.replace(/[.,]/g, ''), 10); return isNaN(n) ? null : Math.min(n*m, 1e10); }
+  var v = parseFloat((before || '0') + '.' + (after || '0'));
+  return isNaN(v) ? null : Math.min(Math.round(v*m), 1e10);
+}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function fmtDate(ts){
+  var d = new Date(ts), now = new Date();
+  var o = {day:'numeric', month:'short'}; if(d.getFullYear() !== now.getFullYear()) o.year = 'numeric';
+  try{ return new Intl.DateTimeFormat(loc(), o).format(d); }catch(e){ return d.toLocaleDateString(); }
+}
+
+/* ---------- split math (integer minor units) ---------- */
+function feeOf(sub, pct){ return Math.round(sub * (pct || 0) / 100); }
+function splitEq(amount, ids, pref, res, ex){
+  var n = ids.length; if(!n || amount <= 0) return;
+  var base = Math.floor(amount / n), rem = amount - base*n;
+  ids.forEach(function(id){ res[id] = (res[id] || 0) + base; });
+  if(rem > 0){ var tg = ids.indexOf(pref) !== -1 ? pref : ids[0]; res[tg] += rem; ex[tg] = true; }
+}
+function prefOf(b){
+  var ids = b.people.map(function(p){return p.id;});
+  if(b.extraTo && ids.indexOf(b.extraTo) !== -1) return b.extraTo;
+  var cr = b.people.filter(function(p){return p.creator;})[0] || b.people[0];
+  return cr ? cr.id : null;
+}
+function compute(b){
+  var ids = b.people.map(function(p){return p.id;});
+  var pref = prefOf(b), res = {}, ex = {}, status = null, unassigned = 0, sub, fee, total;
+  ids.forEach(function(i){ res[i] = 0; });
+  if(b.mode === 'items'){
+    sub = 0; var s = {}; ids.forEach(function(i){ s[i] = 0; });
+    (b.items || []).forEach(function(it){
+      var pr = it.price || 0; if(pr <= 0) return; sub += pr;
+      var who = (it.who || []).filter(function(i){ return ids.indexOf(i) !== -1; });
+      if(!who.length){ who = ids.slice(); unassigned++; }
+      splitEq(pr, who, pref, s, ex);
+    });
+    fee = feeOf(sub, b.fee); total = sub + fee;
+    var given = 0;
+    ids.forEach(function(i){ var f = sub ? Math.floor(fee * s[i] / sub) : 0; res[i] = s[i] + f; given += f; });
+    var left = fee - given;
+    if(left > 0){
+      var withS = ids.filter(function(i){ return s[i] > 0; });
+      var tg = withS.indexOf(pref) !== -1 ? pref : (withS[0] || pref);
+      res[tg] += left; ex[tg] = true;
+    }
+  } else {
+    sub = b.subtotal || 0; fee = feeOf(sub, b.fee); total = sub + fee;
+    if(b.mode === 'custom'){
+      var locked = b.people.filter(function(p){ return p.locked; });
+      var un = b.people.filter(function(p){ return !p.locked; }).map(function(p){ return p.id; });
+      var ls = 0; locked.forEach(function(p){ res[p.id] = p.amount || 0; ls += p.amount || 0; });
+      var remaining = total - ls;
+      if(un.length){
+        if(remaining >= 0){ splitEq(remaining, un, pref, res, ex); if(locked.length) status = {k:'rest', x:remaining, n:un.length}; }
+        else status = {k:'over', x:-remaining};
+      } else {
+        status = remaining === 0 ? {k:'ok'} : (remaining > 0 ? {k:'missing', x:remaining} : {k:'over', x:-remaining});
+      }
+    } else splitEq(total, ids, pref, res, ex);
+  }
+  return {sub:sub, fee:fee, total:total, res:res, ex:ex, status:status, unassigned:unassigned};
+}
+
+/* ---------- icons ---------- */
+var ICON = {
+  logo:'<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 2.5h22v26l-3.7-2.4-3.6 2.4-3.7-2.4-3.7 2.4-3.6-2.4L5 28.5z" fill="var(--accent)"/><text x="16" y="18.6" text-anchor="middle" font-family="Bricolage Grotesque, Hiragino Sans, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.4" fill="var(--accent-ink)">MF</text></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="M8 5L4 9l4 4"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+};
+
+/* ---------- platform helpers ---------- */
+var DL = null;
+try{ if(window.claude && typeof window.claude.use === 'function'){ window.claude.use('downloads').then(function(d){ DL = d; }).catch(function(){}); } }catch(e){}
+
+var toastTimer;
+function toast(msg, actLabel, actFn){
+  var el = document.getElementById('toast'); el.textContent = msg;
+  if(actLabel){ var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = actLabel; bt.onclick = function(){ el.classList.remove('on'); actFn(); }; el.appendChild(bt); }
+  el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('on'); }, actLabel ? 5000 : 2400);
+}
+function copy(text){
+  return new Promise(function(resolve){
+    function fallback(){
+      try{ var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); resolve(ok); }catch(e){ resolve(false); }
+    }
+    try{ navigator.clipboard.writeText(text).then(function(){ resolve(true); }, fallback); }catch(e){ fallback(); }
+  });
+}
+function saveFile(filename, data, mime){
+  var blob = data instanceof Blob ? data : new Blob([data], {type: mime || 'application/json'});
+  if(DL){
+    return DL.save({filename:filename, data:blob}).then(function(){ toast(t('fileSaved')); }, function(err){
+      if(err && err.code === 'declined') return;
+      return fallbackSave(filename, blob, data);
+    });
+  }
+  return fallbackSave(filename, blob, data);
+}
+function fallbackSave(filename, blob, data){
+  try{
+    var f = new File([blob], filename, {type: blob.type});
+    if(navigator.canShare && navigator.canShare({files:[f]})){
+      return navigator.share({files:[f]}).catch(function(e){ if(e && e.name === 'AbortError') return; return lastResort(filename, blob, data); });
+    }
+  }catch(e){}
+  return lastResort(filename, blob, data);
+}
+function lastResort(filename, blob, data){
+  var inClaude = !!(window.claude && typeof window.claude.use === 'function');
+  if(typeof data === 'string' && inClaude){ return copy(data).then(function(){ toast(t('fileCopied')); }); }
+  try{ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ toast(t('notAvail')); }
+  return Promise.resolve();
+}
+
+/* ---------- state helpers ---------- */
+var UIKEY = 'fairshare_ui';
+function loadUI(){ try{ var u = JSON.parse(localStorage.getItem(UIKEY) || 'null'); if(u && Date.now() - u.at < 30*60*1000) return u; }catch(e){} return null; }
+function saveUI(){ try{ localStorage.setItem(UIKEY, JSON.stringify({at:Date.now(), view:view, paste:pasteDraft})); }catch(e){} }
+var pasteDraft = '';
+var view = {name: S.settings ? 'home' : 'onboard', billId:null};
+(function(){ var u = loadUI(); if(u && S.settings && u.view && ['home','bill','settings','paste'].indexOf(u.view.name) !== -1){
+  if(u.view.name !== 'bill' || S.bills.some(function(b){ return b.id === u.view.billId; })) view = u.view;
+  pasteDraft = u.paste || '';
+} })();
+var nb = null;            // new-bill draft
+var pendingConfirm = null;
+var lastImg = null;
+
+function go(name, billId){ var from = view.name === 'paste' ? 'home' : view.name; view = {name:name, billId: billId || null, from:from}; saveUI(); var tE = document.getElementById('toast'); if(tE) tE.classList.remove('on'); render(); window.scrollTo(0, 0); }
+function getBill(){ for(var i=0;i<S.bills.length;i++) if(S.bills[i].id === view.billId) return S.bills[i]; return null; }
+function hasCard(name){ return !!(S.cards && S.cards[String(name).toLowerCase()]); }
+function addFriend(name){
+  name = (name || '').trim(); if(!name) return;
+  var low = name.toLowerCase();
+  if(S.settings && S.settings.name && S.settings.name.toLowerCase() === low) return;
+  if(S.friends.some(function(f){ return f.toLowerCase() === low; })) return;
+  S.friends.push(name);
+}
+function btitle(b){
+  if(b.titleAuto === 'example') return t('example') + ': ' + t('exampleTitle');
+  if(b.titleAuto === 'date') return fmtDate(b.createdAt);
+  return b.title || fmtDate(b.createdAt);
+}
+function newPerson(name, creator){ return {id:uid(), name:name, creator:!!creator, locked:false, amount:0, paid:false}; }
+function normalizeBill(b){
+  b.mode = ['equal','custom','items'].indexOf(b.mode) !== -1 ? b.mode : 'equal';
+  b.items = Array.isArray(b.items) ? b.items : [];
+  b.items.forEach(function(it){ it.id = it.id || uid(); it.who = Array.isArray(it.who) ? it.who : []; it.price = Math.max(0, Math.round(+it.price || 0)); it.name = it.name || ''; });
+  b.people.forEach(function(p){ p.id = p.id || uid(); p.name = String(p.name || '?'); p.amount = Math.max(0, Math.round(+p.amount || 0)); p.locked = !!p.locked; p.paid = !!p.paid; p.creator = !!p.creator; });
+  b.subtotal = Math.max(0, Math.round(+b.subtotal || 0));
+  b.fee = Math.max(0, Math.min(100, +b.fee || 0));
+  b.title = String(b.title || fmtDate(b.createdAt || Date.now()));
+  b.createdAt = b.createdAt || Date.now();
+  b.creator = b.creator || ((b.people.filter(function(p){return p.creator;})[0] || {}).name || '');
+  return b;
+}
+function exampleBill(){
+  var cur = S.settings.currency, sub = CUR[cur].sample, m = Math.pow(10, dec(cur));
+  var me = newPerson(S.settings.name, true); me.paid = true;
+  var ps = ['Ana','Kenji','Maria'].map(function(n){ return newPerson(n, false); });
+  ps[0].locked = true; ps[0].amount = Math.round(sub * 0.4 / m) * m;
+  return {id:uid(), title:t('example') + ': ' + t('exampleTitle'), currency:cur, createdAt:Date.now(), creator:S.settings.name,
+    people:[me].concat(ps), mode:'custom', subtotal:sub, fee:0, feeCustom:false, items:[], extraTo:me.id, example:true, titleAuto:'example'};
+}
+
+/* ---------- views ---------- */
+function chipsCur(act, selected){
+  return CURS.map(function(c){ return '<button class="chip" data-act="'+act+'" data-v="'+c+'" aria-pressed="'+(c===selected)+'"><strong>'+esc(curSymbol(c))+'</strong> '+esc(curName(c))+'</button>'; }).join('');
+}
+function chipsLang(act, selected){
+  return Object.keys(LANGS).map(function(l){ return '<button class="chip" data-act="'+act+'" data-v="'+l+'" aria-pressed="'+(l===selected)+'" lang="'+LOCALE[l]+'">'+LANGS[l]+'</button>'; }).join('');
+}
+
+function renderOnboard(){
+  return '<header class="hero">'+ICON.logo+'<h1>My FairShare</h1><p>'+esc(t('tagline'))+'</p></header>'+
+  '<div class="panel">'+
+    '<div class="field"><span class="lbl">'+esc(t('language'))+'</span><div class="chips">'+chipsLang('ob-lang', ob.lang)+'</div></div>'+
+    '<div class="field"><label for="ob-name">'+esc(t('yourName'))+'</label><input id="ob-name" type="text" maxlength="60" data-f="ob-name" autocomplete="given-name" value="'+esc(ob.name)+'" data-enter="ob-start" aria-describedby="ob-err"><p class="err" id="ob-err" hidden></p><p class="hint">'+esc(t('yourNameHint'))+'</p></div>'+
+    '<div class="field"><span class="lbl">'+esc(t('defaultCurrency'))+'</span><div class="chips">'+chipsCur('ob-cur', ob.currency)+'</div></div>'+
+    '<button class="btn block" data-act="ob-start">'+esc(t('start'))+'</button>'+
+  '</div>'+
+  '<p class="hint" style="text-align:center">'+esc(t('welcomeSub'))+'</p>';
+}
+
+function renderHome(){
+  var bills = S.bills.slice().sort(function(a,b){ return b.createdAt - a.createdAt; });
+  var list = bills.length ? '<div class="bills">'+bills.map(function(b){
+    var c = compute(b), paid = b.people.filter(function(p){return p.paid;}).length, done = paid === b.people.length;
+    return '<button class="bill-card'+(done?' done':'')+'" data-act="open" data-id="'+b.id+'">'+
+      '<span class="t">'+esc(btitle(b))+'</span><span class="v">'+esc(fmt(c.total, b.currency))+'</span>'+
+      '<span class="m">'+esc(fmtDate(b.createdAt))+' · '+esc(t('peopleN',{n:b.people.length}))+' · '+esc(t('mode'+cap(b.mode)))+'</span>'+
+      '<span>'+(b.example?'<span class="pill ex">'+esc(t('example'))+'</span> ':'')+'<span class="pill'+(done?'':' wait')+'">'+paid+'/'+b.people.length+'</span></span>'+
+    '</button>';
+  }).join('')+'</div>' : '<p class="empty">'+esc(t('noBills'))+'</p>';
+  return '<div class="bar">'+ICON.logo+'<h1>My FairShare</h1><button class="icon-btn" data-act="settings" aria-label="'+esc(t('settings'))+'">'+ICON.gear+'</button></div>'+
+    (storageOk ? '' : '<p class="status bad">'+esc(t('storageOff'))+'</p>')+
+    list+
+    '<div class="foot"><div class="foot-in"><button class="btn ghost" data-act="paste">'+esc(t('pasteCode'))+'</button><button class="btn block" data-act="new" style="flex:1">'+ICON.plus+' '+esc(t('newBill'))+'</button></div></div>';
+}
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function renderNew(){
+  if(!nb) nb = {title:'', creator:S.settings.name, currency:S.settings.currency, sub:'', people:[], err:''};
+  var cur = nb.currency;
+  var friends = S.friends.filter(function(f){ return nb.people.map(function(x){return x.toLowerCase();}).indexOf(f.toLowerCase()) === -1; });
+  return '<div class="bar"><button class="icon-btn" data-act="home" aria-label="'+esc(t('back'))+'">'+ICON.back+'</button><h1>'+esc(t('newBill'))+'</h1></div>'+
+  '<div class="panel">'+
+    '<div class="field"><label for="nb-title">'+esc(t('billTitle'))+'</label><input id="nb-title" type="text" maxlength="80" data-f="nb-title" value="'+esc(nb.title)+'" placeholder="'+esc(t('billTitlePh'))+'"></div>'+
+    '<div class="field"><label for="nb-creator">'+esc(t('createdBy'))+'</label><input id="nb-creator" type="text" maxlength="60" data-f="nb-creator" value="'+esc(nb.creator)+'"></div>'+
+    '<div class="field"><span class="lbl">'+esc(t('currency'))+'</span><div class="chips">'+chipsCur('nb-cur', cur)+'</div><p class="hint">'+esc(t('currencyHint'))+'</p></div>'+
+    '<div class="field"><label for="nb-sub">'+esc(t('subtotal'))+'</label><div class="money" style="width:100%"><span>'+esc(curSymbol(cur))+'</span><input id="nb-sub" type="text" inputmode="decimal" data-f="nb-sub" value="'+esc(nb.sub)+'" placeholder="0"></div></div>'+
+  '</div>'+
+  '<section class="section"><h2>'+esc(t('people'))+'</h2><div class="panel">'+
+    '<div class="chips"><span class="chip" aria-pressed="true">'+esc(nb.creator || t('yourName'))+' <small>· '+esc(t('creator'))+'</small></span>'+
+      nb.people.map(function(n, i){ return '<button class="chip" data-act="nb-rm" data-i="'+i+'" aria-label="'+esc(t('remove'))+' '+esc(n)+'">'+esc(n)+' <span class="x">×</span></button>'; }).join('')+'</div>'+
+    '<div class="add-row" style="padding-top:0"><input id="nb-person" type="text" maxlength="60" placeholder="'+esc(t('addPersonPh'))+'" data-enter="nb-add" aria-label="'+esc(t('addPersonPh'))+'"><button class="btn small" data-act="nb-add">'+esc(t('add'))+'</button></div>'+
+    (friends.length ? '<div class="field"><span class="lbl">'+esc(t('savedFriends'))+'</span><div class="chips sm">'+friends.map(function(f){ return '<button class="chip" data-act="nb-friend" data-v="'+esc(f)+'">+ '+esc(f)+(hasCard(f)?' <span class="appdot" title="'+esc(t('hasApp'))+'"></span>':'')+'</button>'; }).join('')+'</div></div>' : '')+
+  '</div></section>'+
+  (nb.err ? '<p class="err">'+esc(nb.err)+'</p>' : '')+
+  '<div class="foot"><div class="foot-in"><button class="btn block" data-act="nb-create">'+esc(t('create'))+'</button></div></div>';
+}
+
+function statusHtml(b, c){
+  var h = '', cur = b.currency, s = c.status;
+  if(b.mode === 'custom' && s){
+    if(s.k === 'over') h = '<p class="status bad">'+esc(t('over',{x:fmt(s.x,cur)}))+'</p>';
+    else if(s.k === 'missing') h = '<p class="status bad">'+esc(t('missing',{x:fmt(s.x,cur)}))+'</p>';
+    else if(s.k === 'rest') h = '<p class="status ok">'+esc(t('remainingSplit',{x:fmt(s.x,cur), n:s.n}))+'</p>';
+    else h = '<p class="status ok">'+esc(t('balanced'))+'</p>';
+  }
+  if(b.mode === 'items' && c.unassigned) h += '<p class="status warn">'+esc(t('unassigned',{n:c.unassigned}))+'</p>';
+  if(b.mode === 'items' && b.subtotal > 0 && c.sub !== b.subtotal) h += '<p class="status warn">'+esc(t('itemsDiff',{a:fmt(c.sub,cur), b:fmt(b.subtotal,cur)}))+'</p>';
+  if(b.mode !== 'items' && c.total === 0) h = '<p class="status warn">'+esc(t('enterAmount'))+'</p>';
+  return h;
+}
+function footWarn(b, c){
+  var s = c.status; if(b.mode !== 'custom' || !s) return '';
+  if(s.k === 'over') return '· '+esc(t('over',{x:fmt(s.x,b.currency)}));
+  if(s.k === 'missing') return '· '+esc(t('missing',{x:fmt(s.x,b.currency)}));
+  return '';
+}
+function paidHtml(b, c){
+  var paid = b.people.filter(function(p){return p.paid;}).length, owe = 0;
+  b.people.forEach(function(p){ if(!p.paid) owe += c.res[p.id] || 0; });
+  var tail = owe > 0 ? t('toReceive',{x:fmt(owe,b.currency)}) : (paid === b.people.length ? t('allPaid') : '');
+  return esc(t('paidCount',{a:paid, b:b.people.length}))+(tail ? ' · '+esc(tail) : '');
+}
+function personRow(p, b, c){
+  var cur = b.currency, right;
+  if(b.mode === 'custom'){
+    right = '<div class="amt-wrap"><input class="amt-input'+(p.locked?' locked':'')+'" type="text" inputmode="decimal" data-f="p-amt" data-pid="'+p.id+'" data-ph="'+p.id+'" value="'+(p.locked?esc(plain(p.amount,cur)):'')+'" placeholder="'+esc(plain(c.res[p.id],cur))+'" aria-label="'+esc(p.name)+' ('+esc(curSymbol(cur))+')">'+
+      '<button class="mini unlock" data-act="unlock" data-pid="'+p.id+'" data-un="'+p.id+'" title="'+esc(t('auto'))+'" aria-label="'+esc(t('auto'))+'"'+(p.locked?'':' hidden')+'>'+ICON.undo+'</button></div>';
+  } else {
+    right = '<span class="amt" data-amt="'+p.id+'">'+esc(fmt(c.res[p.id],cur))+'</span>';
+  }
+  return '<div class="person'+(p.paid?' is-paid':'')+(b.mode==='custom'?' cm':'')+'">'+
+    '<button class="paid-toggle" data-act="paid" data-pid="'+p.id+'" aria-pressed="'+(!!p.paid)+'" aria-label="'+esc(t('paidLbl'))+': '+esc(p.name)+'">'+ICON.check+'</button>'+
+    '<div class="pname"><span>'+esc(p.name)+'</span>'+(p.creator?'<small>· '+esc(t('creator'))+'</small>':'')+
+      '<span class="tag" data-ex="'+p.id+'"'+(c.ex[p.id]?'':' hidden')+'>'+esc(t('extraTag'))+'</span>'+
+    '</div>'+
+    '<div class="pright">'+right+(!p.creator?'<button class="mini ghost" data-act="rm-person" data-pid="'+p.id+'" aria-label="'+esc(t('remove'))+' '+esc(p.name)+'">'+ICON.x+'</button>':'')+'</div>'+
+  '</div>';
+}
+function itemsHtml(b){
+  return '<section class="section"><h2>'+esc(t('items'))+'</h2>'+
+    b.items.map(function(it){
+      var all = b.people.length && b.people.every(function(p){ return it.who.indexOf(p.id) !== -1; });
+      return '<div class="item">'+
+        '<div class="item-top"><input type="text" maxlength="60" data-f="i-name" data-iid="'+it.id+'" id="in-'+it.id+'" value="'+esc(it.name)+'" placeholder="'+esc(t('itemPh'))+'" aria-label="'+esc(t('itemPh'))+'">'+
+        '<input type="text" inputmode="decimal" class="num" data-f="i-price" data-iid="'+it.id+'" value="'+(it.price?esc(plain(it.price,b.currency)):'')+'" placeholder="'+esc(t('pricePh'))+'" aria-label="'+esc(t('pricePh'))+'">'+
+        '<button class="mini ghost" data-act="rm-item" data-iid="'+it.id+'" aria-label="'+esc(t('remove'))+'">'+ICON.x+'</button></div>'+
+        '<span class="lbl">'+esc(t('whoHad'))+'</span><div class="chips sm"><button class="chip" data-act="item-all" data-iid="'+it.id+'" aria-pressed="'+all+'">'+esc(t('everyone'))+'</button>'+
+          b.people.map(function(p){ return '<button class="chip" data-act="item-who" data-iid="'+it.id+'" data-pid="'+p.id+'" aria-pressed="'+(it.who.indexOf(p.id)!==-1)+'">'+esc(p.name)+'</button>'; }).join('')+'</div>'+
+      '</div>';
+    }).join('')+
+    '<button class="btn ghost block" data-act="add-item">'+ICON.plus+' '+esc(t('addItem'))+'</button></section>';
+}
+function renderBill(){
+  var b = getBill(); if(!b){ view = {name:'home'}; return renderHome(); }
+  var c = compute(b), cur = b.currency, fees = CUR[cur].fees;
+  var isPreset = !b.feeCustom && fees.indexOf(b.fee) !== -1;
+  var pref = prefOf(b);
+  var inBill = b.people.map(function(p){ return p.name.toLowerCase(); });
+  var friends = S.friends.filter(function(f){ return inBill.indexOf(f.toLowerCase()) === -1; });
+  var modes = ['equal','custom','items'];
+  return '<div class="bar"><button class="icon-btn" data-act="home" aria-label="'+esc(t('back'))+'">'+ICON.back+'</button><div class="grow"></div>'+
+      '<button class="icon-btn" data-act="bill-menu" aria-label="'+esc(t('options'))+'">'+ICON.more+'</button></div>'+
+  '<h1 class="sr-only">'+esc(btitle(b))+'</h1><section class="receipt">'+
+    '<input class="title-in" type="text" maxlength="80" data-f="b-title" value="'+esc(btitle(b))+'" aria-label="'+esc(t('billTitle'))+'">'+
+    '<p class="meta">'+esc(t('createdBy'))+' '+esc(b.creator)+' · '+esc(fmtDate(b.createdAt))+' · '+esc(curName(cur))+'</p>'+
+    '<div class="dash"></div>'+
+    '<div class="row-line">'+(b.mode === 'items'
+      ? '<span class="lbl">'+esc(t('itemsSubtotal'))+'</span><span class="num" style="font-weight:700" id="c-sub">'+esc(fmt(c.sub,cur))+'</span>'
+      : '<label for="b-sub">'+esc(t('subtotal'))+'</label><div class="money"><span>'+esc(curSymbol(cur))+'</span><input id="b-sub" data-f="b-sub" type="text" inputmode="decimal" value="'+(b.subtotal?esc(plain(b.subtotal,cur)):'')+'" placeholder="0"></div>')+
+    '</div>'+
+    '<div class="field"><div class="row-line"><span class="lbl">'+esc(t('service'))+(b.fee?' · '+b.fee+'%':'')+'</span><span class="num" style="font-weight:700" id="c-fee">'+esc(fmt(c.fee,cur))+'</span></div><div class="chips sm">'+
+      fees.map(function(f){ return '<button class="chip" data-act="fee" data-v="'+f+'" aria-pressed="'+(isPreset && b.fee === f)+'">'+(f ? f+'%' : esc(t('none')))+'</button>'; }).join('')+
+      '<button class="chip" data-act="fee-other" aria-pressed="'+(!isPreset)+'">'+esc(t('feeOther'))+'</button>'+
+      (!isPreset ? '<span class="pct"><input id="b-fee" data-f="b-fee" type="text" inputmode="decimal" value="'+(b.fee||'')+'" placeholder="0" aria-label="%">%</span>' : '')+
+    '</div><p class="hint">'+esc(t('feeHint_'+cur))+'</p></div>'+
+    '<div class="dash"></div>'+
+    '<div class="row-line total-row"><span>'+esc(t('total'))+'</span><span class="total" id="c-total">'+esc(fmt(c.total,cur))+'</span></div>'+
+  '</section>'+
+  '<div class="section"><div class="seg" role="group">'+modes.map(function(m){ return '<button data-act="mode" data-v="'+m+'" aria-pressed="'+(b.mode===m)+'">'+esc(t('mode'+cap(m)))+'</button>'; }).join('')+'</div>'+
+    '<p class="hint">'+esc(t('desc'+cap(b.mode)))+'</p><div id="c-status" class="section">'+statusHtml(b,c)+'</div></div>'+
+  (b.mode === 'items' ? itemsHtml(b) : '')+
+  '<section class="section"><div class="sec-head"><h2>'+esc(t('people'))+'</h2><span class="paid-line" id="c-paid">'+paidHtml(b,c)+'</span></div>'+
+    '<div class="panel tight">'+b.people.map(function(p){ return personRow(p,b,c); }).join('')+
+      '<div class="add-row"><input id="bp-add" type="text" maxlength="60" placeholder="'+esc(t('addPersonPh'))+'" data-enter="bp-add" aria-label="'+esc(t('addPersonPh'))+'"><button class="btn small" data-act="bp-add">'+esc(t('add'))+'</button></div>'+
+      (friends.length ? '<div class="chips sm friend-row">'+friends.map(function(f){ return '<button class="chip" data-act="bp-friend" data-v="'+esc(f)+'">+ '+esc(f)+(hasCard(f)?' <span class="appdot" title="'+esc(t('hasApp'))+'"></span>':'')+'</button>'; }).join('')+'</div>' : '')+
+    '</div>'+
+    (b.people.length > 1 ? '<details class="round"><summary>'+esc(t('extraGoes'))+': <span id="c-round">'+esc((b.people.filter(function(p){return p.id===pref;})[0]||{}).name||'')+'</span></summary><select id="b-extra" data-c="b-extra" aria-label="'+esc(t('extraGoes'))+'">'+
+      b.people.map(function(p){ return '<option value="'+p.id+'"'+(p.id===pref?' selected':'')+'>'+esc(p.name)+(p.creator?' ('+esc(t('creator'))+')':'')+'</option>'; }).join('')+'</select></details>' : '')+
+  '</section>'+
+  '<div class="foot"><div class="foot-in"><div class="sum"><span class="lbl">'+esc(t('total'))+' <span class="f-warn" id="f-warn">'+footWarn(b,c)+'</span></span><strong id="f-total">'+esc(fmt(c.total,cur))+'</strong></div>'+
+    '<button class="btn" data-act="share">'+ICON.share+' '+esc(t('share'))+'</button></div></div>';
+}
+
+function renderPaste(){
+  return '<div class="bar"><button class="icon-btn" data-act="paste-back" aria-label="'+esc(t('back'))+'">'+ICON.back+'</button><h1>'+esc(t('pasteCode'))+'</h1></div>'+
+  '<div class="panel">'+
+    '<p class="hint">'+esc(t('pasteSteps'))+'</p>'+
+    '<button class="btn ghost block" data-act="paste-clip">'+esc(t('pasteFromClip'))+'</button>'+
+    '<textarea id="code-in" data-f="code-in" style="min-height:160px" placeholder="'+esc(t('codePh'))+'" aria-label="'+esc(t('codePh'))+'">'+esc(pasteDraft)+'</textarea>'+
+    '<button class="btn block" data-act="code-import">'+esc(t('importShort'))+'</button>'+
+    '<p class="hint">'+esc(t('pasteCodeHint'))+' '+esc(t('syncHint'))+'</p>'+
+  '</div>';
+}
+function renderSettings(){
+  var st = S.settings;
+  return '<div class="bar"><button class="icon-btn" data-act="home" aria-label="'+esc(t('back'))+'">'+ICON.back+'</button><h1>'+esc(t('settings'))+'</h1></div>'+
+  '<div class="panel">'+
+    '<div class="field"><label for="s-name">'+esc(t('yourName'))+'</label><input id="s-name" type="text" maxlength="60" data-f="s-name" value="'+esc(st.name)+'"><p class="hint">'+esc(t('yourNameHint'))+'</p></div>'+
+    '<div class="field"><span class="lbl">'+esc(t('defaultCurrency'))+'</span><div class="chips">'+chipsCur('s-cur', st.currency)+'</div></div>'+
+    '<div class="field"><span class="lbl">'+esc(t('language'))+'</span><div class="chips">'+chipsLang('s-lang', st.lang)+'</div></div>'+
+    '<div class="field"><span class="lbl">'+esc(t('theme'))+'</span><div class="chips">'+['auto','green','dark','light'].map(function(k){ return '<button class="chip" data-act="s-skin" data-v="'+k+'" aria-pressed="'+((st.skin||'auto')===k)+'">'+(k!=='auto'?'<span class="dot" style="background:'+SKIN_META[k]+';border:1px solid var(--line)"></span>':'')+esc(t('theme'+cap(k)))+'</button>'; }).join('')+'</div></div>'+
+    '<div class="field"><span class="lbl">'+esc(t('splashSound'))+'</span><div class="chips">'+[true,false].map(function(v){ return '<button class="chip" data-act="s-sound" data-v="'+v+'" aria-pressed="'+((st.sound !== false) === v)+'">'+esc(t(v?'on':'off'))+'</button>'; }).join('')+'</div></div>'+
+    '<div class="field"><label for="s-pay">'+esc(t('payInfo'))+'</label><input id="s-pay" type="text" maxlength="200" data-f="s-pay" value="'+esc(st.pay||'')+'" placeholder="'+esc(t('payInfoPh'))+'"><p class="hint">'+esc(t('payInfoHint'))+'</p></div>'+
+  '</div>'+
+  '<section class="section"><h2>'+esc(t('myCard'))+'</h2><div class="panel"><p class="hint">'+esc(t('myCardHint'))+'</p>'+
+    '<div class="row-line"><strong id="card-name">'+esc(st.name)+'</strong><span class="hint" id="card-pay">'+esc((st.pay||'').trim() || t('payInfo'))+'</span></div>'+
+    '<button class="btn block" data-act="share-card">'+ICON.share+' '+esc(t('shareCard'))+'</button></div></section>'+
+  '<section class="section"><h2>'+esc(t('friendsTitle'))+'</h2><div class="panel">'+
+    (S.friends.length ? '<div class="chips">'+S.friends.map(function(f,i){ var cd = S.cards[f.toLowerCase()]; return '<button class="chip" data-act="s-rmfriend" data-i="'+i+'" aria-label="'+esc(t('remove'))+' '+esc(f)+'">'+(cd?'<span class="appdot"></span>':'')+esc(f)+(cd&&cd.pay?' <small style="color:var(--muted)">· '+esc(cd.pay)+'</small>':'')+' <span class="x">×</span></button>'; }).join('')+'</div>' : '<p class="hint">'+esc(t('noFriends'))+'</p>')+
+    '<p class="hint"><span class="appdot"></span> '+esc(t('hasApp'))+'</p>'+
+    '<button class="btn ghost block" data-act="paste">'+esc(t('pasteCode'))+'</button>'+
+  '</div></section>'+
+  '<section class="section"><h2>'+esc(t('yourData'))+'</h2><div class="panel">'+
+    '<p class="hint">'+esc(t('dataHint'))+'</p>'+
+    '<button class="btn ghost block" data-act="s-backup">'+esc(t('backup'))+'</button>'+
+    '<div class="field"><span class="lbl">'+esc(t('importTitle'))+'</span><p class="hint">'+esc(t('importHint'))+'</p>'+
+      '<label class="btn ghost block file-btn" style="color:var(--ink);font-size:16px">'+esc(t('chooseFile'))+'<input type="file" accept=".json,application/json,text/plain" data-c="s-file"></label>'+
+      '<textarea id="s-paste" placeholder="'+esc(t('pastePh'))+'" aria-label="'+esc(t('pastePh'))+'"></textarea>'+
+      '<button class="btn ghost block" data-act="s-import">'+esc(t('importBtn'))+'</button></div>'+
+    '<button class="btn danger block" data-act="s-delall">'+esc(t('deleteAll'))+'</button>'+
+  '</div></section>';
+}
+
+var SKIN_META = {light:'#EDF1EE', dark:'#0B0F0E', green:'#0A5A49'};
+function applySkin(){
+  var k = S.settings && S.settings.skin, root = document.documentElement;
+  if(k && k !== 'auto') root.setAttribute('data-skin', k); else root.removeAttribute('data-skin');
+  var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', SKIN_META[k] || '#0F7A63');
+}
+var app = document.getElementById('app');
+function render(){
+  if(!S.settings) view.name = 'onboard';
+  document.documentElement.lang = loc();
+  applySkin();
+  var h;
+  switch(view.name){
+    case 'onboard': h = renderOnboard(); break;
+    case 'new': h = renderNew(); break;
+    case 'bill': h = renderBill(); break;
+    case 'settings': h = renderSettings(); break;
+    case 'paste': h = renderPaste(); break;
+    default: h = renderHome();
+  }
+  app.innerHTML = h;
+}
+function updateCalc(){
+  var b = getBill(); if(!b) return;
+  var c = compute(b), cur = b.currency;
+  function set(id, v){ var el = document.getElementById(id); if(el) el.textContent = v; }
+  set('c-total', fmt(c.total,cur)); set('f-total', fmt(c.total,cur)); set('c-fee', fmt(c.fee,cur)); set('c-sub', fmt(c.sub,cur));
+  b.people.forEach(function(p){
+    var el;
+    if((el = app.querySelector('[data-amt="'+p.id+'"]'))) el.textContent = fmt(c.res[p.id],cur);
+    if((el = app.querySelector('[data-ph="'+p.id+'"]'))){ el.placeholder = plain(c.res[p.id],cur); el.classList.toggle('locked', !!p.locked); }
+    if((el = app.querySelector('[data-ex="'+p.id+'"]'))) el.hidden = !c.ex[p.id];
+    if((el = app.querySelector('[data-un="'+p.id+'"]'))) el.hidden = !p.locked;
+    if((el = app.querySelector('[data-auto="'+p.id+'"]'))) el.hidden = !!p.locked;
+  });
+  var st = document.getElementById('c-status'); if(st) st.innerHTML = statusHtml(b,c);
+  var pd = document.getElementById('c-paid'); if(pd) pd.innerHTML = paidHtml(b,c);
+  var fw = document.getElementById('f-warn'); if(fw) fw.innerHTML = footWarn(b,c);
+  var rs = document.getElementById('c-round'); if(rs){ var pr = b.people.filter(function(p){ return p.id === prefOf(b); })[0]; rs.textContent = pr ? pr.name : ''; }
+}
+
+/* ---------- sheets ---------- */
+var sheetEl = document.getElementById('sheet');
+function openSheet(html){ var tEl = document.getElementById('toast'); if(tEl) tEl.classList.remove('on'); sheetEl.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>'; sheetEl.hidden = false; }
+function closeSheet(){ sheetEl.hidden = true; sheetEl.innerHTML = ''; pendingConfirm = null; if(lastImg && lastImg.url){ try{ URL.revokeObjectURL(lastImg.url); }catch(e){} } lastImg = null; }
+function confirmSheet(msg, yesLabel, fn){
+  openSheet('<h2>'+esc(msg)+'</h2><div class="sheet-actions"><button class="btn ghost" data-act="close">'+esc(t('cancel'))+'</button><button class="btn danger" data-act="cf-yes">'+esc(yesLabel)+'</button></div>');
+  pendingConfirm = fn;
+}
+
+function shareText(b){
+  var c = compute(b), cur = b.currency, L = [];
+  L.push('🧾 ' + btitle(b));
+  L.push(t('total') + ': ' + fmt(c.total,cur) + (c.fee ? ' (' + t('inclFee',{p:b.fee}) + ')' : ''));
+  L.push(t('mode'+cap(b.mode)) + ' · ' + t('peopleN',{n:b.people.length}));
+  L.push('');
+  b.people.forEach(function(p){ L.push((p.paid ? '✅ ' : '▫️ ') + p.name + ': ' + fmt(c.res[p.id],cur)); });
+  if(b.mode === 'items'){
+    var its = b.items.filter(function(i){ return i.price > 0; });
+    if(its.length){
+      L.push('');
+      its.forEach(function(i){
+        var who = i.who.filter(function(id){ return b.people.some(function(p){ return p.id === id; }); });
+        var names = (!who.length || who.length === b.people.length) ? t('everyone') : who.map(function(id){ return b.people.filter(function(p){ return p.id === id; })[0].name; }).join(', ');
+        L.push('• ' + (i.name || t('itemPh')) + ' ' + fmt(i.price,cur) + ' → ' + names);
+      });
+    }
+  }
+  var pay = ((S.settings && S.settings.pay) || '').trim();
+  if(pay){ L.push(''); L.push('💸 ' + t('payTo',{name:S.settings.name}) + ': ' + pay); }
+  L.push(''); L.push('— ' + t('madeWith'));
+  return L.join('\n');
+}
+function openShare(){
+  var b = getBill(); if(!b) return;
+  var txt = shareText(b), e = encodeURIComponent(txt); sheetText = txt;
+  openSheet('<h2>'+esc(t('shareTitle'))+'</h2>'+
+    '<pre class="preview">'+esc(txt)+'</pre>'+
+    '<div class="share-list">'+
+      '<a class="share-opt" href="https://wa.me/?text='+e+'" target="_blank" rel="noopener"><span class="dot" style="background:#25D366"></span>WhatsApp</a>'+
+      '<a class="share-opt" href="https://t.me/share/url?url='+e+'" target="_blank" rel="noopener"><span class="dot" style="background:#229ED9"></span>Telegram</a>'+
+      '<a class="share-opt" href="https://line.me/R/share?text='+e+'" target="_blank" rel="noopener"><span class="dot" style="background:#06C755"></span>LINE</a>'+
+      '<button class="share-opt" data-act="sh-copy"><span class="dot" style="background:var(--ink)"></span>'+esc(t('copyText'))+'</button>'+
+      (navigator.share ? '<button class="share-opt" data-act="sh-native" style="grid-column:1/-1"><span class="dot" style="background:var(--accent)"></span>'+esc(t('moreApps'))+'</button>' : '')+
+    '</div>'+
+    '<button class="btn block" data-act="send-app"><span class="appdot" style="background:var(--accent-ink)"></span>'+esc(t('sendApp'))+'</button>'+
+    '<button class="btn ghost block" data-act="sh-image"><span class="dot" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"></span>'+esc(t('imageBtn'))+'</button>'+
+    '<div class="img-out" id="img-out"></div>'+
+    '<button class="btn ghost block" data-act="close">'+esc(t('cancel'))+'</button>');
+}
+
+/* ---------- receipt image (for Instagram / Stories) ---------- */
+function rr(x, X, Y, W, H, r){ x.beginPath(); x.moveTo(X+r,Y); x.lineTo(X+W-r,Y); x.quadraticCurveTo(X+W,Y,X+W,Y+r); x.lineTo(X+W,Y+H); x.lineTo(X,Y+H); x.lineTo(X,Y+r); x.quadraticCurveTo(X,Y,X+r,Y); x.closePath(); }
+function fit(x, s, maxW){ if(x.measureText(s).width <= maxW) return s; while(s.length > 1 && x.measureText(s+'…').width > maxW) s = s.slice(0,-1); return s+'…'; }
+function makeImage(b){
+  var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  return ready.then(function(){
+    var c = compute(b), cur = b.currency;
+    var pay = ((S.settings && S.settings.pay) || '').trim();
+    var W = 1080, rowH = 92, n = b.people.length;
+    var contentH = 470 + n*rowH + (pay ? 130 : 40);
+    var H = Math.max(1350, contentH + 260);
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d');
+    var DISP = '"Bricolage Grotesque","Hiragino Sans","Yu Gothic",sans-serif', BODY = '"DM Sans","Hiragino Sans","Yu Gothic",sans-serif';
+    var green = '#0F7A63', ink = '#15211D', muted = '#5D6B66', line = '#D3DCD7', gold = '#E8A317', okc = '#2E7D3B', footInk = 'rgba(255,255,255,.85)';
+    var skin = S.settings && S.settings.skin;
+    if(skin === 'dark'){ green = '#0B0F0E'; }
+    else if(skin === 'light'){ green = '#EDF1EE'; footInk = '#5D6B66'; gold = '#0F7A63'; }
+    else if(skin === 'green'){ green = '#0A5A49'; gold = '#F4C24D'; }
+    x.fillStyle = green; x.fillRect(0,0,W,H);
+    var px = 72, pw = W - 144, py = Math.round((H - contentH) / 2) - 30, ph = contentH;
+    x.fillStyle = '#FFFFFF'; rr(x, px, py, pw, ph, 36); x.fill();
+    // scalloped bottom
+    x.fillStyle = green; var R = 14;
+    for(var sx = px + R; sx < px + pw; sx += R*2.4){ x.beginPath(); x.arc(sx, py+ph, R, 0, Math.PI*2); x.fill(); }
+    var L = px + 64, Rr = px + pw - 64, y = py + 84;
+    x.textBaseline = 'alphabetic';
+    x.fillStyle = muted; x.font = '700 30px '+BODY; x.textAlign = 'left'; x.fillText('My FairShare', L, y);
+    x.textAlign = 'right'; x.fillText(fmtDate(b.createdAt), Rr, y);
+    y += 78; x.textAlign = 'left'; x.fillStyle = ink; x.font = '800 58px '+DISP; x.fillText(fit(x, btitle(b), Rr-L), L, y);
+    y += 50; x.fillStyle = muted; x.font = '500 30px '+BODY;
+    x.fillText(fit(x, t('mode'+cap(b.mode)) + ' · ' + t('peopleN',{n:n}) + (c.fee ? ' · ' + t('inclFee',{p:b.fee}) : ''), Rr-L), L, y);
+    y += 110; x.fillStyle = ink; x.font = '800 96px '+DISP; x.fillText(fit(x, fmt(c.total,cur), Rr-L), L, y);
+    y += 52; x.strokeStyle = line; x.lineWidth = 4; x.setLineDash([14,12]); x.beginPath(); x.moveTo(L,y); x.lineTo(Rr,y); x.stroke(); x.setLineDash([]);
+    y += 26;
+    b.people.forEach(function(p){
+      var cy = y + rowH/2;
+      x.beginPath(); x.arc(L+22, cy, 20, 0, Math.PI*2);
+      if(p.paid){ x.fillStyle = okc; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.beginPath(); x.moveTo(L+12,cy+1); x.lineTo(L+20,cy+9); x.lineTo(L+33,cy-8); x.stroke(); }
+      else { x.strokeStyle = line; x.lineWidth = 4; x.stroke(); }
+      x.fillStyle = ink; x.font = '800 44px '+DISP; x.textAlign = 'right';
+      var amt = fmt(c.res[p.id],cur); x.fillText(amt, Rr, cy+15);
+      var aw = x.measureText(amt).width;
+      x.textAlign = 'left'; x.font = '500 40px '+BODY; x.fillStyle = p.paid ? muted : ink;
+      x.fillText(fit(x, p.name, Rr - L - 72 - aw - 30), L + 66, cy + 14);
+      y += rowH;
+    });
+    if(pay){
+      y += 30; x.strokeStyle = line; x.lineWidth = 4; x.setLineDash([14,12]); x.beginPath(); x.moveTo(L,y); x.lineTo(Rr,y); x.stroke(); x.setLineDash([]);
+      y += 56; x.fillStyle = muted; x.font = '700 28px '+BODY; x.textAlign = 'left'; x.fillText(fit(x, t('payTo',{name:S.settings.name}), Rr-L), L, y);
+      y += 44; x.fillStyle = ink; x.font = '700 34px '+BODY; x.fillText(fit(x, pay, Rr-L), L, y);
+    }
+    x.fillStyle = footInk; x.font = '700 30px '+BODY; x.textAlign = 'center';
+    x.fillText(t('madeWith'), W/2, py + ph + 90);
+    x.fillStyle = gold; x.beginPath(); x.arc(W/2, py + ph + 130, 6, 0, Math.PI*2); x.fill();
+    return new Promise(function(res){ cv.toBlob(function(bl){ res(bl); }, 'image/png'); });
+  });
+}
+
+/* ---------- app-to-app codes (no account, no server) ---------- */
+function b64e(str){ var by = new TextEncoder().encode(str), bin = ''; for(var i=0;i<by.length;i++) bin += String.fromCharCode(by[i]); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function b64d(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length % 4) s += '='; var bin = atob(s), by = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) by[i] = bin.charCodeAt(i); return new TextDecoder('utf-8', {fatal:true}).decode(by); }
+function bytesB64u(by){ var bin = ''; for(var i=0;i<by.length;i++) bin += String.fromCharCode(by[i]); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function b64uBytes(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length % 4) s += '='; var bin = atob(s), by = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) by[i] = bin.charCodeAt(i); return by; }
+function pipeBytes(by, stream){ return new Response(new Blob([by]).stream().pipeThrough(stream)).arrayBuffer().then(function(b){ return new Uint8Array(b); }); }
+function makeCode(obj){
+  var json = JSON.stringify(obj), plain1 = 'FS1.' + b64e(json);
+  if(typeof CompressionStream === 'undefined') return Promise.resolve(plain1);
+  try{
+    return pipeBytes(new TextEncoder().encode(json), new CompressionStream('deflate-raw')).then(function(by){
+      var c2 = 'FS2.' + bytesB64u(by); return c2.length < plain1.length ? c2 : plain1;
+    }, function(){ return plain1; });
+  }catch(e){ return Promise.resolve(plain1); }
+}
+function hasCode(text){ return /FS[12]\.[A-Za-z0-9_-]{8,}/.test(String(text || '')); }
+function readCode(text){
+  var src = String(text || ''), m2c = src.match(/FS2\.([A-Za-z0-9_\-\s]+)/);
+  if(m2c && typeof DecompressionStream !== 'undefined'){
+    var cands = [], f = src.match(/FS2\.([A-Za-z0-9_-]+)/); if(f) cands.push(f[1]); cands.push(m2c[1].replace(/\s+/g,''));
+    var tryOne = function(i){
+      if(i >= cands.length) return Promise.resolve(null);
+      try{
+        return pipeBytes(b64uBytes(cands[i]), new DecompressionStream('deflate-raw')).then(function(by){
+          var o = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(by)); return (o && o.app === 'FairShare') ? o : tryOne(i+1);
+        }, function(){ return tryOne(i+1); });
+      }catch(e){ return tryOne(i+1); }
+    };
+    return tryOne(0).then(function(o){ return o || readCode1(src); });
+  }
+  return Promise.resolve(readCode1(src));
+}
+function readCode1(text){
+  var src = String(text || ''), tries = [], m = src.match(/FS1\.([A-Za-z0-9_-]+)/);
+  if(m) tries.push(m[1]);
+  var m2 = src.match(/FS1\.([A-Za-z0-9_\-\s]+)/); if(m2) tries.push(m2[1].replace(/\s+/g,''));
+  for(var i=0;i<tries.length;i++){ try{ var o = JSON.parse(b64d(tries[i])); if(o && o.app === 'FairShare') return o; }catch(e){} }
+  return null;
+}
+function billCodeMsg(b){
+  var c = compute(b), copyB = JSON.parse(JSON.stringify(b)); delete copyB.example;
+  return makeCode({app:'FairShare', v:1, type:'bill', bill:copyB}).then(function(code){ return '🧾 ' + btitle(b) + ' · ' + fmt(c.total, b.currency) + '\n' + t('codeMsg') + '\n\n' + code; });
+}
+function cardCodeMsg(){
+  var st = S.settings;
+  return makeCode({app:'FairShare', v:1, type:'card', name:st.name, pay:(st.pay||'').trim()}).then(function(code){ return '👋 ' + t('cardIntro',{name:st.name}) + '\n' + t('codeMsg') + '\n\n' + code; });
+}
+function channels(txt){
+  var e = encodeURIComponent(txt);
+  return '<div class="share-list">'+
+    '<a class="share-opt" href="https://wa.me/?text='+e+'" target="_blank" rel="noopener"><span class="dot" style="background:#25D366"></span>WhatsApp</a>'+
+    '<a class="share-opt" href="https://t.me/share/url?url='+e+'" target="_blank" rel="noopener"><span class="dot" style="background:#229ED9"></span>Telegram</a>'+
+    '<a class="share-opt" href="https://line.me/R/share?text='+e+'" target="_blank" rel="noopener"><span class="dot" style="background:#06C755"></span>LINE</a>'+
+    '<button class="share-opt" data-act="sh-copy"><span class="dot" style="background:var(--ink)"></span>'+esc(t('copyText'))+'</button>'+
+    (navigator.share ? '<button class="share-opt" data-act="sh-native" style="grid-column:1/-1"><span class="dot" style="background:var(--accent)"></span>'+esc(t('moreApps'))+'</button>' : '')+
+  '</div>';
+}
+var sheetText = '';
+function openChannelSheet(title, hint, txt){
+  sheetText = txt;
+  openSheet('<h2>'+esc(title)+'</h2>'+(hint?'<p class="hint">'+esc(hint)+'</p>':'')+'<pre class="preview code-box">'+esc(txt)+'</pre>'+channels(txt)+
+    '<p class="hint">'+esc(t('syncHint'))+'</p><button class="btn ghost block" data-act="close">'+esc(t('cancel'))+'</button>');
+}
+function openPasteSheet(){
+  openSheet('<h2>'+esc(t('pasteCode'))+'</h2><p class="hint">'+esc(t('pasteCodeHint'))+'</p>'+
+    '<textarea id="code-in" placeholder="'+esc(t('codePh'))+'" aria-label="'+esc(t('codePh'))+'"></textarea>'+
+    '<div class="sheet-actions"><button class="btn ghost" data-act="close">'+esc(t('cancel'))+'</button><button class="btn" data-act="code-import">'+esc(t('importShort'))+'</button></div>'+
+    '<p class="hint">'+esc(t('syncHint'))+'</p>');
+  var ta = document.getElementById('code-in'); if(ta) ta.focus();
+}
+
+/* ---------- actions ---------- */
+function addToBill(b, name){
+  name = (name || '').trim(); if(!name) return false;
+  b.people.push(newPerson(name, false)); addFriend(name); save(); return true;
+}
+function importText(txt){
+  return readCode(txt).then(function(o){ return importObj(txt, o); });
+}
+function importObj(txt, o){
+  var viaCode = !!o;
+  if(!o){ try{ o = JSON.parse(txt); }catch(e){ o = null; } }
+  if(!o || o.app !== 'FairShare'){ toast(t(/FS1\./.test(txt) || txt.trim().charAt(0) !== '{' ? 'codeError' : 'importError')); return false; }
+  if(o.type === 'card'){
+    var nm = String(o.name || '').trim().slice(0, 60); if(!nm){ toast(t('codeError')); return false; }
+    S.cards[nm.toLowerCase()] = {name:nm, pay:String(o.pay || '').slice(0, 200), at:Date.now()};
+    addFriend(nm); save(); closeSheet(); if(view.name === 'paste'){ pasteDraft = ''; go(view.from === 'settings' ? 'settings' : 'home'); } else render(); toast(t('cardAdded',{name:nm})); return true;
+  }
+  var list = o.type === 'bill' && o.bill ? [o.bill] : (o.type === 'backup' && Array.isArray(o.bills) ? o.bills : []);
+  list = list.filter(function(b){ return b && b.id && Array.isArray(b.people) && b.people.length && CURS.indexOf(b.currency) !== -1; });
+  if(!list.length){ toast(t(viaCode ? 'codeError' : 'importError')); return false; }
+  var updated = 0;
+  list.forEach(function(b){
+    normalizeBill(b); delete b.example;
+    var i = -1; S.bills.forEach(function(x, k){ if(x.id === b.id) i = k; });
+    if(i >= 0){ S.bills[i] = b; updated++; } else S.bills.push(b);
+    b.people.forEach(function(p){ addFriend(p.name); });
+  });
+  if(Array.isArray(o.friends)) o.friends.forEach(function(f){ if(typeof f === 'string') addFriend(f); });
+  if(o.cards && typeof o.cards === 'object') for(var ck in o.cards){ var cv = o.cards[ck]; if(cv && cv.name) S.cards[ck] = cv; }
+  save();
+  var tmsg = list.length === 1 && updated === 1 ? t('billUpdated') : t('imported',{n:list.length});
+  closeSheet(); if(list.length === 1) go('bill', list[0].id); else render();
+  toast(tmsg);
+  return true;
+}
+function slug(s){ return (String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'conta').slice(0,40); }
+
+var A = {
+  'ob-lang': function(el){ ob.lang = el.dataset.v; if(!ob.curTouched) ob.currency = LANGCUR[ob.lang]; render(); },
+  'ob-cur': function(el){ ob.currency = el.dataset.v; ob.curTouched = true; render(); },
+  'ob-start': function(){
+    var name = (ob.name || '').trim();
+    if(!name){ var er = document.getElementById('ob-err'); er.textContent = t('needName'); er.hidden = false; var ni = document.getElementById('ob-name'); ni.setAttribute('aria-invalid','true'); ni.focus(); return; }
+    S.settings = {name:name, currency:ob.currency, lang:ob.lang, pay:''};
+    S.bills.push(exampleBill()); save(); go('home');
+  },
+  'home': function(){
+    if(view.name === 'new' && nb && ((nb.title||'').trim() || (nb.sub||'').trim() || nb.people.length)){
+      confirmSheet(t('discardDraft'), t('discard'), function(){ nb = null; go('home'); }); return;
+    }
+    nb = null; go('home');
+  },
+  'settings': function(){ go('settings'); },
+  'new': function(){ nb = null; go('new'); },
+  'open': function(el){ go('bill', el.dataset.id); },
+  'nb-cur': function(el){ nb.currency = el.dataset.v; render(); },
+  'nb-add': function(){
+    var inp = document.getElementById('nb-person'), v = (inp.value || '').trim(); if(!v) return;
+    nb.people.push(v); nb.err = ''; render(); var n2 = document.getElementById('nb-person'); if(n2) n2.focus();
+  },
+  'nb-friend': function(el){ nb.people.push(el.dataset.v); nb.err = ''; render(); },
+  'nb-rm': function(el){ nb.people.splice(+el.dataset.i, 1); render(); },
+  'nb-create': function(){
+    var pending = document.getElementById('nb-person'); if(pending && pending.value.trim()) nb.people.push(pending.value.trim());
+    var creator = (nb.creator || '').trim() || S.settings.name;
+    if(nb.people.length < 1){ nb.err = t('needPeople'); render(); return; }
+    var me = newPerson(creator, true);
+    var people = [me].concat(nb.people.map(function(n){ return newPerson(n, false); }));
+    nb.people.forEach(addFriend);
+    var nbT = (nb.title || '').trim();
+    var b = {id:uid(), title:nbT || fmtDate(Date.now()), titleAuto: nbT ? null : 'date', currency:nb.currency, createdAt:Date.now(), creator:creator,
+      people:people, mode:'equal', subtotal:parseAmt(nb.sub, nb.currency) || 0, fee:0, feeCustom:false, items:[], extraTo:me.id};
+    S.bills.push(b); save(); nb = null; go('bill', b.id);
+    if(!b.subtotal){ var si = document.getElementById('b-sub'); if(si) si.focus(); }
+  },
+  'mode': function(el){
+    var b = getBill(); b.mode = el.dataset.v;
+    if(b.mode === 'items' && !b.items.length) b.items.push({id:uid(), name:'', price:0, who:[]});
+    save(); render();
+  },
+  'fee': function(el){ var b = getBill(); b.fee = +el.dataset.v; b.feeCustom = false; save(); render(); },
+  'fee-other': function(){ var b = getBill(); b.feeCustom = true; save(); render(); var f = document.getElementById('b-fee'); if(f) f.focus(); },
+  'paid': function(el){ var b = getBill(); b.people.forEach(function(p){ if(p.id === el.dataset.pid) p.paid = !p.paid; }); save(); render(); },
+  'unlock': function(el){ var b = getBill(); b.people.forEach(function(p){ if(p.id === el.dataset.pid){ p.locked = false; p.amount = 0; } }); save(); render(); },
+  'rm-person': function(el){
+    var b = getBill(), id = el.dataset.pid, snap = JSON.stringify(b), who = (b.people.filter(function(p){ return p.id === id; })[0] || {}).name;
+    b.people = b.people.filter(function(p){ return p.id !== id; });
+    b.items.forEach(function(it){ it.who = it.who.filter(function(w){ return w !== id; }); });
+    if(b.extraTo === id) b.extraTo = null;
+    save(); render();
+    toast(t('removed',{name:who}), t('undo'), function(){
+      var restored = JSON.parse(snap); S.bills.forEach(function(x, k){ if(x.id === restored.id) S.bills[k] = restored; }); save(); render();
+    });
+  },
+  'bp-add': function(){ var b = getBill(), inp = document.getElementById('bp-add'); if(addToBill(b, inp.value)){ render(); var n2 = document.getElementById('bp-add'); if(n2) n2.focus(); } },
+  'bp-friend': function(el){ if(addToBill(getBill(), el.dataset.v)) render(); },
+  'add-item': function(){ var b = getBill(), it = {id:uid(), name:'', price:0, who:[]}; b.items.push(it); save(); render(); var f = document.getElementById('in-'+it.id); if(f) f.focus(); },
+  'rm-item': function(el){ var b = getBill(); b.items = b.items.filter(function(i){ return i.id !== el.dataset.iid; }); save(); render(); },
+  'item-who': function(el){
+    var b = getBill(); b.items.forEach(function(it){ if(it.id !== el.dataset.iid) return; var k = it.who.indexOf(el.dataset.pid); if(k === -1) it.who.push(el.dataset.pid); else it.who.splice(k,1); });
+    save(); render();
+  },
+  'item-all': function(el){
+    var b = getBill(); b.items.forEach(function(it){ if(it.id !== el.dataset.iid) return; var all = b.people.every(function(p){ return it.who.indexOf(p.id) !== -1; }); it.who = all ? [] : b.people.map(function(p){ return p.id; }); });
+    save(); render();
+  },
+  'share': function(){ openShare(); },
+  'send-app': function(){ var v0 = view.name, sheetOpen = !sheetEl.hidden; billCodeMsg(getBill()).then(function(m){ if(view.name === v0 && sheetEl.hidden === !sheetOpen) openChannelSheet(t('sendApp'), t('sendAppHint'), m); }); },
+  'share-card': function(){ var v0 = view.name, sheetOpen = !sheetEl.hidden; cardCodeMsg().then(function(m){ if(view.name === v0 && sheetEl.hidden === !sheetOpen) openChannelSheet(t('shareCard'), t('myCardHint'), m); }); },
+  'paste': function(){ go('paste'); },
+  'paste-back': function(){ pasteDraft = ''; go(view.from === 'settings' ? 'settings' : 'home'); },
+  'paste-clip': function(){
+    try{
+      navigator.clipboard.readText().then(function(txt){
+        var ta = document.getElementById('code-in'); if(ta){ ta.value = txt; INP['code-in'](ta); }
+      }, function(){ toast(t('pasteManual')); var ta = document.getElementById('code-in'); if(ta) ta.focus(); });
+    }catch(e){ toast(t('pasteManual')); }
+  },
+  'code-import': function(){ var ta = document.getElementById('code-in'); if(ta && ta.value.trim()){ importText(ta.value).then(function(ok){ if(ok){ pasteDraft = ''; saveUI(); } }); } },
+  'sh-copy': function(){ copy(sheetText).then(function(ok){ toast(ok ? t('copied') : t('notAvail')); }); },
+  'sh-native': function(){
+    try{ navigator.share({text:sheetText}).catch(function(e){ if(!e || e.name !== 'AbortError') toast(t('notAvail')); }); }catch(e){ toast(t('notAvail')); }
+  },
+  'sh-image': function(el){
+    var b = getBill(); el.disabled = true;
+    makeImage(b).then(function(blob){
+      el.disabled = false; if(!blob){ toast(t('notAvail')); return; }
+      if(lastImg && lastImg.url){ try{ URL.revokeObjectURL(lastImg.url); }catch(e){} }
+      lastImg = {blob:blob, url:URL.createObjectURL(blob), name:'fairshare-'+slug(btitle(b))+'.png'};
+      var out = document.getElementById('img-out');
+      if(out) out.innerHTML = '<img src="'+lastImg.url+'" alt="'+esc(btitle(b))+'"><button class="btn block" data-act="sh-saveimg">'+ICON.share+' '+esc(t('saveImage'))+'</button><p class="hint">'+esc(t('longPress'))+'</p>';
+    }, function(){ el.disabled = false; toast(t('notAvail')); });
+  },
+  'sh-saveimg': function(){ if(lastImg) saveFile(lastImg.name, lastImg.blob, 'image/png'); },
+  'bill-menu': function(){
+    openSheet('<h2>'+esc(btitle(getBill()))+'</h2>'+
+      '<button class="btn ghost block" data-act="b-export">'+esc(t('exportBill'))+'</button>'+
+      '<button class="btn danger block" data-act="b-delete">'+esc(t('deleteBill'))+'</button>'+
+      '<button class="btn ghost block" data-act="close">'+esc(t('cancel'))+'</button>');
+  },
+  'b-export': function(){
+    var b = getBill(); closeSheet();
+    saveFile('fairshare-'+slug(btitle(b))+'.json', JSON.stringify({app:'FairShare', v:1, type:'bill', bill:b}, null, 1));
+  },
+  'b-delete': function(){
+    var id = view.billId;
+    confirmSheet(t('confirmDeleteBill'), t('del'), function(){ S.bills = S.bills.filter(function(b){ return b.id !== id; }); save(); go('home'); });
+  },
+  'cf-yes': function(){ var fn = pendingConfirm; closeSheet(); if(fn) fn(); },
+  'close': function(){ closeSheet(); },
+  's-cur': function(el){ S.settings.currency = el.dataset.v; save(); render(); },
+  's-sound': function(el){ S.settings.sound = el.dataset.v === 'true'; save(); render(); if(S.settings.sound){ jinglePlayed = false; tryJingle(); } },
+  's-skin': function(el){ S.settings.skin = el.dataset.v; save(); render(); },
+  's-lang': function(el){ S.settings.lang = el.dataset.v; nfCache = {}; save(); render(); },
+  's-rmfriend': function(el){ S.friends.splice(+el.dataset.i, 1); save(); render(); },
+  's-backup': function(){
+    var d = new Date(), stamp = d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    saveFile('fairshare-backup-'+stamp+'.json', JSON.stringify({app:'FairShare', v:1, type:'backup', bills:S.bills, friends:S.friends, cards:S.cards}, null, 1));
+  },
+  's-import': function(){ var ta = document.getElementById('s-paste'); if(ta && ta.value.trim()) importText(ta.value); },
+  's-delall': function(){
+    confirmSheet(t('confirmDeleteAll'), t('deleteAll'), function(){
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      var lg = S.settings ? S.settings.lang : ob.lang;
+      S = {settings:null, friends:[], bills:[], cards:{}}; ob = {lang:lg, name:'', currency:LANGCUR[lg] || 'BRL', curTouched:false}; nb = null;
+      go('onboard');
+    });
+  }
+};
+
+var INP = {
+  'ob-name': function(el){ ob.name = el.value; },
+  'nb-title': function(el){ nb.title = el.value; },
+  'nb-creator': function(el){ nb.creator = el.value; },
+  'nb-sub': function(el){ nb.sub = el.value; },
+  'b-title': function(el){ var b = getBill(); b.title = el.value; b.titleAuto = null; save(); },
+  'b-sub': function(el){ var b = getBill(); b.subtotal = parseAmt(el.value, b.currency) || 0; save(); updateCalc(); },
+  'b-fee': function(el){ var b = getBill(), v = parseFloat(String(el.value).replace(',', '.')); b.fee = isNaN(v) ? 0 : Math.max(0, Math.min(100, v)); save(); updateCalc(); },
+  'p-amt': function(el){
+    var b = getBill(), v = parseAmt(el.value, b.currency);
+    b.people.forEach(function(p){ if(p.id !== el.dataset.pid) return; if(v == null){ p.locked = false; p.amount = 0; } else { p.locked = true; p.amount = v; } });
+    save(); updateCalc();
+  },
+  'i-name': function(el){ var b = getBill(); b.items.forEach(function(it){ if(it.id === el.dataset.iid) it.name = el.value; }); save(); },
+  'i-price': function(el){ var b = getBill(), v = parseAmt(el.value, b.currency) || 0; b.items.forEach(function(it){ if(it.id === el.dataset.iid) it.price = v; }); save(); updateCalc(); },
+  'code-in': function(el){
+    pasteDraft = el.value; saveUI();
+    if(hasCode(el.value)){ var v0 = el.value; readCode(v0).then(function(o){ if(o && pasteDraft === v0 && importObj(v0, o)){ pasteDraft = ''; saveUI(); } }); }
+  },
+  's-name': function(el){ S.settings.name = el.value.trim() || S.settings.name; save(); var cn = document.getElementById('card-name'); if(cn) cn.textContent = S.settings.name; },
+  's-pay': function(el){ S.settings.pay = el.value; save(); var cp = document.getElementById('card-pay'); if(cp) cp.textContent = el.value.trim() || t('payInfo'); }
+};
+
+document.addEventListener('click', function(e){
+  if(e.target === sheetEl){ closeSheet(); return; }
+  var el = e.target.closest('[data-act]'); if(!el) return;
+  var fn = A[el.dataset.act]; if(fn){ e.preventDefault(); fn(el, e); }
+});
+document.addEventListener('input', function(e){ var f = e.target.dataset && e.target.dataset.f; if(f && INP[f]) INP[f](e.target); });
+document.addEventListener('change', function(e){
+  var el = e.target, c = el.dataset && el.dataset.c;
+  if(c === 'b-extra'){ var b = getBill(); b.extraTo = el.value; save(); updateCalc(); }
+  else if(c === 's-file' && el.files && el.files[0]){
+    var r = new FileReader(); r.onload = function(){ importText(String(r.result)); }; r.onerror = function(){ toast(t('importError')); }; r.readAsText(el.files[0]);
+  }
+  else if(el.dataset && el.dataset.f === 'b-fee'){ render(); }
+  else if(el.dataset && el.dataset.f === 'p-amt'){
+    var bb = getBill(); bb.people.forEach(function(p){ if(p.id === el.dataset.pid && p.locked) el.value = plain(p.amount, bb.currency); });
+  }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && !sheetEl.hidden){ closeSheet(); return; }
+  if(e.key === 'Enter' && e.target.dataset && e.target.dataset.enter){ e.preventDefault(); var fn = A[e.target.dataset.enter]; if(fn) fn(e.target); }
+});
+
+if(S.settings){ S.bills.forEach(normalizeBill); }
+render();
+
+/* ---------- opening: 2 s logo + money jingle ---------- */
+var jingleCtx = null, jinglePlayed = false;
+function jingle(ctx){
+  var t0 = ctx.currentTime + 0.05, out = ctx.createGain(); out.gain.value = 0.95; out.connect(ctx.destination);
+  // receipt printing: short filtered noise ticks
+  var len = Math.floor(ctx.sampleRate * 0.5), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  for(var i=0;i<len;i++){ var tick = (Math.floor(i / (ctx.sampleRate*0.035)) % 2) ? 0.25 : 1; d[i] = (Math.random()*2-1) * tick * (1 - i/len); }
+  var ns = ctx.createBufferSource(); ns.buffer = buf; var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 1.4;
+  var ng = ctx.createGain(); ng.gain.setValueAtTime(0.0001, t0); ng.gain.exponentialRampToValueAtTime(0.18, t0 + 0.03); ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+  ns.connect(bp); bp.connect(ng); ng.connect(out); ns.start(t0 + 0.05); ns.stop(t0 + 0.6);
+  // bell-like notes (coin drop "ding" + "cha-ching" arpeggio)
+  function bell(freq, at, dur, vol){
+    [1, 2.76, 5.4].forEach(function(mult, k){
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = k === 0 ? 'triangle' : 'sine'; o.frequency.value = freq * mult;
+      var v = vol / (k*2.2 + 1);
+      g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(v, at + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, at + dur / (k + 1));
+      o.connect(g); g.connect(out); o.start(at); o.stop(at + dur + 0.05);
+    });
+  }
+  bell(1318.5, t0 + 0.78, 0.35, 0.22);          // coin lands
+  bell(1046.5, t0 + 1.0, 0.5, 0.20);            // cha-
+  bell(1568.0, t0 + 1.08, 0.55, 0.20);
+  bell(2093.0, t0 + 1.16, 0.75, 0.24);          // -ching
+  bell(2637.0, t0 + 1.26, 0.65, 0.12);          // sparkle
+}
+function tryJingle(){
+  if(jinglePlayed || (S.settings && S.settings.sound === false)) return;
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!jingleCtx) jingleCtx = new AC();
+    var go2 = function(){ if(jinglePlayed || jingleCtx.state !== 'running') return; jinglePlayed = true; jingle(jingleCtx); };
+    if(jingleCtx.state === 'running') go2(); else jingleCtx.resume().then(go2, function(){});
+  }catch(e){}
+}
+(function(){
+  var sp = document.getElementById('splash'); if(!sp) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var policy = 'unknown'; try{ if(navigator.getAutoplayPolicy) policy = navigator.getAutoplayPolicy('audiocontext'); }catch(e){}
+  var activated = !(navigator.userActivation && !navigator.userActivation.hasBeenActive);
+  if(policy === 'allowed' || (policy === 'unknown' && activated)) tryJingle();
+  var onTap = function(){ tryJingle(); };
+  var EV = ['pointerup','touchend','click','keydown'];
+  EV.forEach(function(ev){ sp.addEventListener(ev, onTap); });
+  document.addEventListener('keydown', onTap, {once:true});
+  setTimeout(function(){ sp.classList.add('out'); EV.forEach(function(ev){ sp.removeEventListener(ev, onTap); }); document.removeEventListener('keydown', onTap); setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 400); }, reduce ? 900 : 2000);
+})();
+
+// expose pure functions for testing
+window.__fs = {compute:compute, parseAmt:parseAmt, plain:plain, fmt:fmt, makeCode:makeCode, readCode:readCode, jinglePlayed:function(){ return jinglePlayed; }, importText:importText, state:function(){ return S; }, setLang:function(l){ S.settings.lang = l; render(); }, btitle:btitle, view:function(){ return view; }, jingle:function(c){ return jingle(c); }};
+})();
+</script>
+<script>
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+</body>
+</html>
